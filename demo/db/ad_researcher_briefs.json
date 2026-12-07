@@ -1,0 +1,80 @@
+[
+ {
+  "id": "1607f4a1-4b14-4449-8c9a-f3414a8842c2",
+  "workspace_id": "local",
+  "run_id": "6698e3fb-3e5b-48d9-8c1b-a2fda1a8775b",
+  "position": 0,
+  "title": "Result-first workshop invite",
+  "hook": "How a two-person studio filled its calendar in 30 days, and the one change behind it.",
+  "beats": [
+   "Open on the result, said plainly, in the first two seconds.",
+   "Name the change behind it.",
+   "Show the plan on screen, one week at a time.",
+   "Invite to the free live training."
+  ],
+  "source_ad_id": "bfb49fee-d659-439b-850c-456d2aa170e8",
+  "source_ad_key": "demo-R01",
+  "kind": "outline",
+  "review": {
+   "scores": {
+    "clarity": 82,
+    "fit": 76,
+    "support": 64
+   }
+  },
+  "cost_usd": 0,
+  "created_at": "2026-12-01T08:59:58.000Z"
+ },
+ {
+  "id": "4b3cc2ef-11dd-492c-856e-0432b5b2e450",
+  "workspace_id": "local",
+  "run_id": "6698e3fb-3e5b-48d9-8c1b-a2fda1a8775b",
+  "position": 1,
+  "title": "Frustration hook, talking head",
+  "hook": "Still working late and still short of your goal? Here's the week that changes it.",
+  "beats": [
+   "Say the frustration in the viewer's own words.",
+   "Turn it: it isn't effort, it's the plan.",
+   "One concrete step they can take today.",
+   "Seat for the free workshop."
+  ],
+  "source_ad_id": "80bcb78c-3ef0-45a6-8e8a-b7a3f44eadd6",
+  "source_ad_key": "demo-F01",
+  "kind": "outline",
+  "review": {
+   "scores": {
+    "clarity": 78,
+    "fit": 81,
+    "support": 58
+   }
+  },
+  "cost_usd": 0,
+  "created_at": "2026-12-01T08:59:59.000Z"
+ },
+ {
+  "id": "6f704dcc-e660-4fa0-80ef-ba7670975696",
+  "workspace_id": "local",
+  "run_id": "6698e3fb-3e5b-48d9-8c1b-a2fda1a8775b",
+  "position": 2,
+  "title": "The pricing mistake",
+  "hook": "The pricing mistake that keeps most new coaches underpaid.",
+  "beats": [
+   "Name the mistake.",
+   "Show what it costs over a year.",
+   "The fix, in one sentence.",
+   "Download the free checklist."
+  ],
+  "source_ad_id": "e0752920-72ab-45f0-8df8-81d51270bd53",
+  "source_ad_key": "demo-R03",
+  "kind": "outline",
+  "review": {
+   "scores": {
+    "clarity": 85,
+    "fit": 72,
+    "support": 61
+   }
+  },
+  "cost_usd": 0,
+  "created_at": "2026-12-01T09:00:00.000Z"
+ }
+]

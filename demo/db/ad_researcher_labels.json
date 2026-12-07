@@ -1,0 +1,1766 @@
+[
+ {
+  "ad_id": "80bcb78c-3ef0-45a6-8e8a-b7a3f44eadd6",
+  "workspace_id": "local",
+  "dimension": "format",
+  "value": "talking_head",
+  "confidence": 0.83
+ },
+ {
+  "ad_id": "80bcb78c-3ef0-45a6-8e8a-b7a3f44eadd6",
+  "workspace_id": "local",
+  "dimension": "hook",
+  "value": "frustration",
+  "confidence": 0.93
+ },
+ {
+  "ad_id": "80bcb78c-3ef0-45a6-8e8a-b7a3f44eadd6",
+  "workspace_id": "local",
+  "dimension": "angle",
+  "value": "education",
+  "confidence": 0.87
+ },
+ {
+  "ad_id": "80bcb78c-3ef0-45a6-8e8a-b7a3f44eadd6",
+  "workspace_id": "local",
+  "dimension": "offer",
+  "value": "workshop",
+  "confidence": 0.73
+ },
+ {
+  "ad_id": "80bcb78c-3ef0-45a6-8e8a-b7a3f44eadd6",
+  "workspace_id": "local",
+  "dimension": "proof",
+  "value": "none",
+  "confidence": 0.61
+ },
+ {
+  "ad_id": "80bcb78c-3ef0-45a6-8e8a-b7a3f44eadd6",
+  "workspace_id": "local",
+  "dimension": "objection",
+  "value": "effort",
+  "confidence": 0.66
+ },
+ {
+  "ad_id": "80bcb78c-3ef0-45a6-8e8a-b7a3f44eadd6",
+  "workspace_id": "local",
+  "dimension": "cta",
+  "value": "signup",
+  "confidence": 0.75
+ },
+ {
+  "ad_id": "150817db-ef68-4696-855c-7324c643d832",
+  "workspace_id": "local",
+  "dimension": "format",
+  "value": "talking_head",
+  "confidence": 0.94
+ },
+ {
+  "ad_id": "150817db-ef68-4696-855c-7324c643d832",
+  "workspace_id": "local",
+  "dimension": "hook",
+  "value": "frustration",
+  "confidence": 0.76
+ },
+ {
+  "ad_id": "150817db-ef68-4696-855c-7324c643d832",
+  "workspace_id": "local",
+  "dimension": "angle",
+  "value": "education",
+  "confidence": 0.82
+ },
+ {
+  "ad_id": "150817db-ef68-4696-855c-7324c643d832",
+  "workspace_id": "local",
+  "dimension": "offer",
+  "value": "workshop",
+  "confidence": 0.97
+ },
+ {
+  "ad_id": "150817db-ef68-4696-855c-7324c643d832",
+  "workspace_id": "local",
+  "dimension": "proof",
+  "value": "none",
+  "confidence": 0.91
+ },
+ {
+  "ad_id": "150817db-ef68-4696-855c-7324c643d832",
+  "workspace_id": "local",
+  "dimension": "objection",
+  "value": "effort",
+  "confidence": 0.8
+ },
+ {
+  "ad_id": "150817db-ef68-4696-855c-7324c643d832",
+  "workspace_id": "local",
+  "dimension": "cta",
+  "value": "signup",
+  "confidence": 0.71
+ },
+ {
+  "ad_id": "439c75a2-103f-4511-8ca8-b6276049cb8e",
+  "workspace_id": "local",
+  "dimension": "format",
+  "value": "testimonial",
+  "confidence": 0.96
+ },
+ {
+  "ad_id": "439c75a2-103f-4511-8ca8-b6276049cb8e",
+  "workspace_id": "local",
+  "dimension": "hook",
+  "value": "frustration",
+  "confidence": 0.78
+ },
+ {
+  "ad_id": "439c75a2-103f-4511-8ca8-b6276049cb8e",
+  "workspace_id": "local",
+  "dimension": "angle",
+  "value": "price",
+  "confidence": 0.67
+ },
+ {
+  "ad_id": "439c75a2-103f-4511-8ca8-b6276049cb8e",
+  "workspace_id": "local",
+  "dimension": "offer",
+  "value": "discount",
+  "confidence": 0.88
+ },
+ {
+  "ad_id": "439c75a2-103f-4511-8ca8-b6276049cb8e",
+  "workspace_id": "local",
+  "dimension": "proof",
+  "value": "testimonial",
+  "confidence": 0.79
+ },
+ {
+  "ad_id": "439c75a2-103f-4511-8ca8-b6276049cb8e",
+  "workspace_id": "local",
+  "dimension": "objection",
+  "value": "effort",
+  "confidence": 0.85
+ },
+ {
+  "ad_id": "439c75a2-103f-4511-8ca8-b6276049cb8e",
+  "workspace_id": "local",
+  "dimension": "cta",
+  "value": "buy",
+  "confidence": 0.88
+ },
+ {
+  "ad_id": "de1327d4-a142-4c24-85de-d38730377fec",
+  "workspace_id": "local",
+  "dimension": "format",
+  "value": "talking_head",
+  "confidence": 0.92
+ },
+ {
+  "ad_id": "de1327d4-a142-4c24-85de-d38730377fec",
+  "workspace_id": "local",
+  "dimension": "hook",
+  "value": "frustration",
+  "confidence": 0.75
+ },
+ {
+  "ad_id": "de1327d4-a142-4c24-85de-d38730377fec",
+  "workspace_id": "local",
+  "dimension": "angle",
+  "value": "education",
+  "confidence": 0.81
+ },
+ {
+  "ad_id": "de1327d4-a142-4c24-85de-d38730377fec",
+  "workspace_id": "local",
+  "dimension": "offer",
+  "value": "workshop",
+  "confidence": 0.95
+ },
+ {
+  "ad_id": "de1327d4-a142-4c24-85de-d38730377fec",
+  "workspace_id": "local",
+  "dimension": "proof",
+  "value": "none",
+  "confidence": 0.75
+ },
+ {
+  "ad_id": "de1327d4-a142-4c24-85de-d38730377fec",
+  "workspace_id": "local",
+  "dimension": "objection",
+  "value": "effort",
+  "confidence": 0.81
+ },
+ {
+  "ad_id": "de1327d4-a142-4c24-85de-d38730377fec",
+  "workspace_id": "local",
+  "dimension": "cta",
+  "value": "signup",
+  "confidence": 0.72
+ },
+ {
+  "ad_id": "3caab439-ca08-4094-84cc-ad153757192e",
+  "workspace_id": "local",
+  "dimension": "format",
+  "value": "talking_head",
+  "confidence": 0.78
+ },
+ {
+  "ad_id": "3caab439-ca08-4094-84cc-ad153757192e",
+  "workspace_id": "local",
+  "dimension": "hook",
+  "value": "frustration",
+  "confidence": 0.78
+ },
+ {
+  "ad_id": "3caab439-ca08-4094-84cc-ad153757192e",
+  "workspace_id": "local",
+  "dimension": "angle",
+  "value": "education",
+  "confidence": 0.77
+ },
+ {
+  "ad_id": "3caab439-ca08-4094-84cc-ad153757192e",
+  "workspace_id": "local",
+  "dimension": "offer",
+  "value": "workshop",
+  "confidence": 0.93
+ },
+ {
+  "ad_id": "3caab439-ca08-4094-84cc-ad153757192e",
+  "workspace_id": "local",
+  "dimension": "proof",
+  "value": "none",
+  "confidence": 0.64
+ },
+ {
+  "ad_id": "3caab439-ca08-4094-84cc-ad153757192e",
+  "workspace_id": "local",
+  "dimension": "objection",
+  "value": "effort",
+  "confidence": 0.55
+ },
+ {
+  "ad_id": "3caab439-ca08-4094-84cc-ad153757192e",
+  "workspace_id": "local",
+  "dimension": "cta",
+  "value": "signup",
+  "confidence": 0.94
+ },
+ {
+  "ad_id": "7e8b5ca9-0b77-4801-8730-1da3d024691b",
+  "workspace_id": "local",
+  "dimension": "format",
+  "value": "graphic",
+  "confidence": 0.78
+ },
+ {
+  "ad_id": "7e8b5ca9-0b77-4801-8730-1da3d024691b",
+  "workspace_id": "local",
+  "dimension": "hook",
+  "value": "frustration",
+  "confidence": 0.92
+ },
+ {
+  "ad_id": "7e8b5ca9-0b77-4801-8730-1da3d024691b",
+  "workspace_id": "local",
+  "dimension": "angle",
+  "value": "business_growth",
+  "confidence": 0.96
+ },
+ {
+  "ad_id": "7e8b5ca9-0b77-4801-8730-1da3d024691b",
+  "workspace_id": "local",
+  "dimension": "offer",
+  "value": "free_resource",
+  "confidence": 0.84
+ },
+ {
+  "ad_id": "7e8b5ca9-0b77-4801-8730-1da3d024691b",
+  "workspace_id": "local",
+  "dimension": "proof",
+  "value": "numbers",
+  "confidence": 0.94
+ },
+ {
+  "ad_id": "7e8b5ca9-0b77-4801-8730-1da3d024691b",
+  "workspace_id": "local",
+  "dimension": "objection",
+  "value": "effort",
+  "confidence": 0.58
+ },
+ {
+  "ad_id": "7e8b5ca9-0b77-4801-8730-1da3d024691b",
+  "workspace_id": "local",
+  "dimension": "cta",
+  "value": "learn",
+  "confidence": 0.82
+ },
+ {
+  "ad_id": "0be57a50-4d86-4f18-81f1-20bd813de0f7",
+  "workspace_id": "local",
+  "dimension": "format",
+  "value": "talking_head",
+  "confidence": 0.81
+ },
+ {
+  "ad_id": "0be57a50-4d86-4f18-81f1-20bd813de0f7",
+  "workspace_id": "local",
+  "dimension": "hook",
+  "value": "frustration",
+  "confidence": 0.75
+ },
+ {
+  "ad_id": "0be57a50-4d86-4f18-81f1-20bd813de0f7",
+  "workspace_id": "local",
+  "dimension": "angle",
+  "value": "education",
+  "confidence": 0.83
+ },
+ {
+  "ad_id": "0be57a50-4d86-4f18-81f1-20bd813de0f7",
+  "workspace_id": "local",
+  "dimension": "offer",
+  "value": "course",
+  "confidence": 0.83
+ },
+ {
+  "ad_id": "0be57a50-4d86-4f18-81f1-20bd813de0f7",
+  "workspace_id": "local",
+  "dimension": "proof",
+  "value": "none",
+  "confidence": 0.82
+ },
+ {
+  "ad_id": "0be57a50-4d86-4f18-81f1-20bd813de0f7",
+  "workspace_id": "local",
+  "dimension": "objection",
+  "value": "effort",
+  "confidence": 0.64
+ },
+ {
+  "ad_id": "0be57a50-4d86-4f18-81f1-20bd813de0f7",
+  "workspace_id": "local",
+  "dimension": "cta",
+  "value": "book",
+  "confidence": 0.73
+ },
+ {
+  "ad_id": "cfb276cf-ca88-4fe4-8a08-72c459d7b3c1",
+  "workspace_id": "local",
+  "dimension": "format",
+  "value": "creator_demo",
+  "confidence": 0.88
+ },
+ {
+  "ad_id": "cfb276cf-ca88-4fe4-8a08-72c459d7b3c1",
+  "workspace_id": "local",
+  "dimension": "hook",
+  "value": "frustration",
+  "confidence": 0.96
+ },
+ {
+  "ad_id": "cfb276cf-ca88-4fe4-8a08-72c459d7b3c1",
+  "workspace_id": "local",
+  "dimension": "angle",
+  "value": "convenience",
+  "confidence": 0.72
+ },
+ {
+  "ad_id": "cfb276cf-ca88-4fe4-8a08-72c459d7b3c1",
+  "workspace_id": "local",
+  "dimension": "offer",
+  "value": "trial",
+  "confidence": 0.91
+ },
+ {
+  "ad_id": "cfb276cf-ca88-4fe4-8a08-72c459d7b3c1",
+  "workspace_id": "local",
+  "dimension": "proof",
+  "value": "demo",
+  "confidence": 0.65
+ },
+ {
+  "ad_id": "cfb276cf-ca88-4fe4-8a08-72c459d7b3c1",
+  "workspace_id": "local",
+  "dimension": "objection",
+  "value": "effort",
+  "confidence": 0.72
+ },
+ {
+  "ad_id": "cfb276cf-ca88-4fe4-8a08-72c459d7b3c1",
+  "workspace_id": "local",
+  "dimension": "cta",
+  "value": "signup",
+  "confidence": 0.92
+ },
+ {
+  "ad_id": "9d1102d4-6ff5-4183-8eff-d0804a85550f",
+  "workspace_id": "local",
+  "dimension": "format",
+  "value": "graphic",
+  "confidence": 0.87
+ },
+ {
+  "ad_id": "9d1102d4-6ff5-4183-8eff-d0804a85550f",
+  "workspace_id": "local",
+  "dimension": "hook",
+  "value": "frustration",
+  "confidence": 0.84
+ },
+ {
+  "ad_id": "9d1102d4-6ff5-4183-8eff-d0804a85550f",
+  "workspace_id": "local",
+  "dimension": "angle",
+  "value": "business_growth",
+  "confidence": 0.94
+ },
+ {
+  "ad_id": "9d1102d4-6ff5-4183-8eff-d0804a85550f",
+  "workspace_id": "local",
+  "dimension": "offer",
+  "value": "free_resource",
+  "confidence": 0.9
+ },
+ {
+  "ad_id": "9d1102d4-6ff5-4183-8eff-d0804a85550f",
+  "workspace_id": "local",
+  "dimension": "proof",
+  "value": "numbers",
+  "confidence": 0.95
+ },
+ {
+  "ad_id": "9d1102d4-6ff5-4183-8eff-d0804a85550f",
+  "workspace_id": "local",
+  "dimension": "objection",
+  "value": "effort",
+  "confidence": 0.74
+ },
+ {
+  "ad_id": "9d1102d4-6ff5-4183-8eff-d0804a85550f",
+  "workspace_id": "local",
+  "dimension": "cta",
+  "value": "learn",
+  "confidence": 0.81
+ },
+ {
+  "ad_id": "e75d1df5-7224-46d7-8de5-a6a537bfe404",
+  "workspace_id": "local",
+  "dimension": "format",
+  "value": "comparison",
+  "confidence": 0.75
+ },
+ {
+  "ad_id": "e75d1df5-7224-46d7-8de5-a6a537bfe404",
+  "workspace_id": "local",
+  "dimension": "hook",
+  "value": "frustration",
+  "confidence": 0.81
+ },
+ {
+  "ad_id": "e75d1df5-7224-46d7-8de5-a6a537bfe404",
+  "workspace_id": "local",
+  "dimension": "angle",
+  "value": "business_growth",
+  "confidence": 0.71
+ },
+ {
+  "ad_id": "e75d1df5-7224-46d7-8de5-a6a537bfe404",
+  "workspace_id": "local",
+  "dimension": "offer",
+  "value": "none",
+  "confidence": 0.9
+ },
+ {
+  "ad_id": "e75d1df5-7224-46d7-8de5-a6a537bfe404",
+  "workspace_id": "local",
+  "dimension": "proof",
+  "value": "comparison",
+  "confidence": 0.67
+ },
+ {
+  "ad_id": "e75d1df5-7224-46d7-8de5-a6a537bfe404",
+  "workspace_id": "local",
+  "dimension": "objection",
+  "value": "effort",
+  "confidence": 0.5
+ },
+ {
+  "ad_id": "e75d1df5-7224-46d7-8de5-a6a537bfe404",
+  "workspace_id": "local",
+  "dimension": "cta",
+  "value": "learn",
+  "confidence": 0.91
+ },
+ {
+  "ad_id": "e9627df1-b0b3-4a3f-8fec-e0f4f9aaa5bc",
+  "workspace_id": "local",
+  "dimension": "format",
+  "value": "founder",
+  "confidence": 0.79
+ },
+ {
+  "ad_id": "e9627df1-b0b3-4a3f-8fec-e0f4f9aaa5bc",
+  "workspace_id": "local",
+  "dimension": "hook",
+  "value": "frustration",
+  "confidence": 0.86
+ },
+ {
+  "ad_id": "e9627df1-b0b3-4a3f-8fec-e0f4f9aaa5bc",
+  "workspace_id": "local",
+  "dimension": "angle",
+  "value": "education",
+  "confidence": 0.95
+ },
+ {
+  "ad_id": "e9627df1-b0b3-4a3f-8fec-e0f4f9aaa5bc",
+  "workspace_id": "local",
+  "dimension": "offer",
+  "value": "course",
+  "confidence": 0.81
+ },
+ {
+  "ad_id": "e9627df1-b0b3-4a3f-8fec-e0f4f9aaa5bc",
+  "workspace_id": "local",
+  "dimension": "proof",
+  "value": "source",
+  "confidence": 0.93
+ },
+ {
+  "ad_id": "e9627df1-b0b3-4a3f-8fec-e0f4f9aaa5bc",
+  "workspace_id": "local",
+  "dimension": "objection",
+  "value": "effort",
+  "confidence": 0.57
+ },
+ {
+  "ad_id": "e9627df1-b0b3-4a3f-8fec-e0f4f9aaa5bc",
+  "workspace_id": "local",
+  "dimension": "cta",
+  "value": "book",
+  "confidence": 0.81
+ },
+ {
+  "ad_id": "bfb49fee-d659-439b-850c-456d2aa170e8",
+  "workspace_id": "local",
+  "dimension": "format",
+  "value": "talking_head",
+  "confidence": 0.84
+ },
+ {
+  "ad_id": "bfb49fee-d659-439b-850c-456d2aa170e8",
+  "workspace_id": "local",
+  "dimension": "hook",
+  "value": "result",
+  "confidence": 0.92
+ },
+ {
+  "ad_id": "bfb49fee-d659-439b-850c-456d2aa170e8",
+  "workspace_id": "local",
+  "dimension": "angle",
+  "value": "education",
+  "confidence": 0.86
+ },
+ {
+  "ad_id": "bfb49fee-d659-439b-850c-456d2aa170e8",
+  "workspace_id": "local",
+  "dimension": "offer",
+  "value": "workshop",
+  "confidence": 0.75
+ },
+ {
+  "ad_id": "bfb49fee-d659-439b-850c-456d2aa170e8",
+  "workspace_id": "local",
+  "dimension": "proof",
+  "value": "none",
+  "confidence": 0.59
+ },
+ {
+  "ad_id": "bfb49fee-d659-439b-850c-456d2aa170e8",
+  "workspace_id": "local",
+  "dimension": "objection",
+  "value": "effectiveness",
+  "confidence": 0.65
+ },
+ {
+  "ad_id": "bfb49fee-d659-439b-850c-456d2aa170e8",
+  "workspace_id": "local",
+  "dimension": "cta",
+  "value": "signup",
+  "confidence": 0.74
+ },
+ {
+  "ad_id": "bdbd4164-a822-42b2-8a91-951816689fc4",
+  "workspace_id": "local",
+  "dimension": "format",
+  "value": "graphic",
+  "confidence": 0.84
+ },
+ {
+  "ad_id": "bdbd4164-a822-42b2-8a91-951816689fc4",
+  "workspace_id": "local",
+  "dimension": "hook",
+  "value": "curiosity",
+  "confidence": 0.73
+ },
+ {
+  "ad_id": "bdbd4164-a822-42b2-8a91-951816689fc4",
+  "workspace_id": "local",
+  "dimension": "angle",
+  "value": "education",
+  "confidence": 0.71
+ },
+ {
+  "ad_id": "bdbd4164-a822-42b2-8a91-951816689fc4",
+  "workspace_id": "local",
+  "dimension": "offer",
+  "value": "workshop",
+  "confidence": 0.91
+ },
+ {
+  "ad_id": "bdbd4164-a822-42b2-8a91-951816689fc4",
+  "workspace_id": "local",
+  "dimension": "proof",
+  "value": "numbers",
+  "confidence": 0.9
+ },
+ {
+  "ad_id": "bdbd4164-a822-42b2-8a91-951816689fc4",
+  "workspace_id": "local",
+  "dimension": "objection",
+  "value": "none",
+  "confidence": 0.69
+ },
+ {
+  "ad_id": "bdbd4164-a822-42b2-8a91-951816689fc4",
+  "workspace_id": "local",
+  "dimension": "cta",
+  "value": "signup",
+  "confidence": 0.9
+ },
+ {
+  "ad_id": "e0752920-72ab-45f0-8df8-81d51270bd53",
+  "workspace_id": "local",
+  "dimension": "format",
+  "value": "talking_head",
+  "confidence": 0.93
+ },
+ {
+  "ad_id": "e0752920-72ab-45f0-8df8-81d51270bd53",
+  "workspace_id": "local",
+  "dimension": "hook",
+  "value": "mistake",
+  "confidence": 0.82
+ },
+ {
+  "ad_id": "e0752920-72ab-45f0-8df8-81d51270bd53",
+  "workspace_id": "local",
+  "dimension": "angle",
+  "value": "business_growth",
+  "confidence": 0.66
+ },
+ {
+  "ad_id": "e0752920-72ab-45f0-8df8-81d51270bd53",
+  "workspace_id": "local",
+  "dimension": "offer",
+  "value": "free_resource",
+  "confidence": 0.89
+ },
+ {
+  "ad_id": "e0752920-72ab-45f0-8df8-81d51270bd53",
+  "workspace_id": "local",
+  "dimension": "proof",
+  "value": "none",
+  "confidence": 0.78
+ },
+ {
+  "ad_id": "e0752920-72ab-45f0-8df8-81d51270bd53",
+  "workspace_id": "local",
+  "dimension": "objection",
+  "value": "effectiveness",
+  "confidence": 0.83
+ },
+ {
+  "ad_id": "e0752920-72ab-45f0-8df8-81d51270bd53",
+  "workspace_id": "local",
+  "dimension": "cta",
+  "value": "learn",
+  "confidence": 0.87
+ },
+ {
+  "ad_id": "7a3c9915-7ad5-4973-8d0b-ce23167d39c2",
+  "workspace_id": "local",
+  "dimension": "format",
+  "value": "talking_head",
+  "confidence": 0.9
+ },
+ {
+  "ad_id": "7a3c9915-7ad5-4973-8d0b-ce23167d39c2",
+  "workspace_id": "local",
+  "dimension": "hook",
+  "value": "contradiction",
+  "confidence": 0.76
+ },
+ {
+  "ad_id": "7a3c9915-7ad5-4973-8d0b-ce23167d39c2",
+  "workspace_id": "local",
+  "dimension": "angle",
+  "value": "education",
+  "confidence": 0.75
+ },
+ {
+  "ad_id": "7a3c9915-7ad5-4973-8d0b-ce23167d39c2",
+  "workspace_id": "local",
+  "dimension": "offer",
+  "value": "course",
+  "confidence": 0.73
+ },
+ {
+  "ad_id": "7a3c9915-7ad5-4973-8d0b-ce23167d39c2",
+  "workspace_id": "local",
+  "dimension": "proof",
+  "value": "none",
+  "confidence": 0.95
+ },
+ {
+  "ad_id": "7a3c9915-7ad5-4973-8d0b-ce23167d39c2",
+  "workspace_id": "local",
+  "dimension": "objection",
+  "value": "suitability",
+  "confidence": 0.75
+ },
+ {
+  "ad_id": "7a3c9915-7ad5-4973-8d0b-ce23167d39c2",
+  "workspace_id": "local",
+  "dimension": "cta",
+  "value": "book",
+  "confidence": 0.94
+ },
+ {
+  "ad_id": "b5913b89-16c5-4515-852f-d9137ea80ee9",
+  "workspace_id": "local",
+  "dimension": "format",
+  "value": "creator_demo",
+  "confidence": 0.89
+ },
+ {
+  "ad_id": "b5913b89-16c5-4515-852f-d9137ea80ee9",
+  "workspace_id": "local",
+  "dimension": "hook",
+  "value": "curiosity",
+  "confidence": 0.74
+ },
+ {
+  "ad_id": "b5913b89-16c5-4515-852f-d9137ea80ee9",
+  "workspace_id": "local",
+  "dimension": "angle",
+  "value": "business_growth",
+  "confidence": 0.97
+ },
+ {
+  "ad_id": "b5913b89-16c5-4515-852f-d9137ea80ee9",
+  "workspace_id": "local",
+  "dimension": "offer",
+  "value": "none",
+  "confidence": 0.8
+ },
+ {
+  "ad_id": "b5913b89-16c5-4515-852f-d9137ea80ee9",
+  "workspace_id": "local",
+  "dimension": "proof",
+  "value": "demo",
+  "confidence": 0.57
+ },
+ {
+  "ad_id": "b5913b89-16c5-4515-852f-d9137ea80ee9",
+  "workspace_id": "local",
+  "dimension": "objection",
+  "value": "none",
+  "confidence": 0.77
+ },
+ {
+  "ad_id": "b5913b89-16c5-4515-852f-d9137ea80ee9",
+  "workspace_id": "local",
+  "dimension": "cta",
+  "value": "learn",
+  "confidence": 0.83
+ },
+ {
+  "ad_id": "fbd182ef-3886-4a69-8878-6599fd5c1057",
+  "workspace_id": "local",
+  "dimension": "format",
+  "value": "talking_head",
+  "confidence": 0.76
+ },
+ {
+  "ad_id": "fbd182ef-3886-4a69-8878-6599fd5c1057",
+  "workspace_id": "local",
+  "dimension": "hook",
+  "value": "result",
+  "confidence": 0.83
+ },
+ {
+  "ad_id": "fbd182ef-3886-4a69-8878-6599fd5c1057",
+  "workspace_id": "local",
+  "dimension": "angle",
+  "value": "education",
+  "confidence": 0.9
+ },
+ {
+  "ad_id": "fbd182ef-3886-4a69-8878-6599fd5c1057",
+  "workspace_id": "local",
+  "dimension": "offer",
+  "value": "workshop",
+  "confidence": 0.78
+ },
+ {
+  "ad_id": "fbd182ef-3886-4a69-8878-6599fd5c1057",
+  "workspace_id": "local",
+  "dimension": "proof",
+  "value": "none",
+  "confidence": 0.87
+ },
+ {
+  "ad_id": "fbd182ef-3886-4a69-8878-6599fd5c1057",
+  "workspace_id": "local",
+  "dimension": "objection",
+  "value": "effectiveness",
+  "confidence": 0.52
+ },
+ {
+  "ad_id": "fbd182ef-3886-4a69-8878-6599fd5c1057",
+  "workspace_id": "local",
+  "dimension": "cta",
+  "value": "signup",
+  "confidence": 0.78
+ },
+ {
+  "ad_id": "02c6b42f-00a8-47f4-8853-5fab362b0e3a",
+  "workspace_id": "local",
+  "dimension": "format",
+  "value": "testimonial",
+  "confidence": 0.8
+ },
+ {
+  "ad_id": "02c6b42f-00a8-47f4-8853-5fab362b0e3a",
+  "workspace_id": "local",
+  "dimension": "hook",
+  "value": "result",
+  "confidence": 0.86
+ },
+ {
+  "ad_id": "02c6b42f-00a8-47f4-8853-5fab362b0e3a",
+  "workspace_id": "local",
+  "dimension": "angle",
+  "value": "education",
+  "confidence": 0.77
+ },
+ {
+  "ad_id": "02c6b42f-00a8-47f4-8853-5fab362b0e3a",
+  "workspace_id": "local",
+  "dimension": "offer",
+  "value": "course",
+  "confidence": 0.95
+ },
+ {
+  "ad_id": "02c6b42f-00a8-47f4-8853-5fab362b0e3a",
+  "workspace_id": "local",
+  "dimension": "proof",
+  "value": "testimonial",
+  "confidence": 0.75
+ },
+ {
+  "ad_id": "02c6b42f-00a8-47f4-8853-5fab362b0e3a",
+  "workspace_id": "local",
+  "dimension": "objection",
+  "value": "effectiveness",
+  "confidence": 0.58
+ },
+ {
+  "ad_id": "02c6b42f-00a8-47f4-8853-5fab362b0e3a",
+  "workspace_id": "local",
+  "dimension": "cta",
+  "value": "book",
+  "confidence": 0.96
+ },
+ {
+  "ad_id": "a5f8e9ad-5847-4962-8fd3-5b6ef4a99f18",
+  "workspace_id": "local",
+  "dimension": "format",
+  "value": "graphic",
+  "confidence": 0.85
+ },
+ {
+  "ad_id": "a5f8e9ad-5847-4962-8fd3-5b6ef4a99f18",
+  "workspace_id": "local",
+  "dimension": "hook",
+  "value": "curiosity",
+  "confidence": 0.73
+ },
+ {
+  "ad_id": "a5f8e9ad-5847-4962-8fd3-5b6ef4a99f18",
+  "workspace_id": "local",
+  "dimension": "angle",
+  "value": "business_growth",
+  "confidence": 0.71
+ },
+ {
+  "ad_id": "a5f8e9ad-5847-4962-8fd3-5b6ef4a99f18",
+  "workspace_id": "local",
+  "dimension": "offer",
+  "value": "free_resource",
+  "confidence": 0.93
+ },
+ {
+  "ad_id": "a5f8e9ad-5847-4962-8fd3-5b6ef4a99f18",
+  "workspace_id": "local",
+  "dimension": "proof",
+  "value": "numbers",
+  "confidence": 0.64
+ },
+ {
+  "ad_id": "a5f8e9ad-5847-4962-8fd3-5b6ef4a99f18",
+  "workspace_id": "local",
+  "dimension": "objection",
+  "value": "none",
+  "confidence": 0.7
+ },
+ {
+  "ad_id": "a5f8e9ad-5847-4962-8fd3-5b6ef4a99f18",
+  "workspace_id": "local",
+  "dimension": "cta",
+  "value": "learn",
+  "confidence": 0.91
+ },
+ {
+  "ad_id": "62a6f4ba-4470-41df-8f4c-52f57e4a0bae",
+  "workspace_id": "local",
+  "dimension": "format",
+  "value": "testimonial",
+  "confidence": 0.89
+ },
+ {
+  "ad_id": "62a6f4ba-4470-41df-8f4c-52f57e4a0bae",
+  "workspace_id": "local",
+  "dimension": "hook",
+  "value": "direct",
+  "confidence": 0.76
+ },
+ {
+  "ad_id": "62a6f4ba-4470-41df-8f4c-52f57e4a0bae",
+  "workspace_id": "local",
+  "dimension": "angle",
+  "value": "education",
+  "confidence": 0.93
+ },
+ {
+  "ad_id": "62a6f4ba-4470-41df-8f4c-52f57e4a0bae",
+  "workspace_id": "local",
+  "dimension": "offer",
+  "value": "workshop",
+  "confidence": 0.84
+ },
+ {
+  "ad_id": "62a6f4ba-4470-41df-8f4c-52f57e4a0bae",
+  "workspace_id": "local",
+  "dimension": "proof",
+  "value": "testimonial",
+  "confidence": 0.94
+ },
+ {
+  "ad_id": "62a6f4ba-4470-41df-8f4c-52f57e4a0bae",
+  "workspace_id": "local",
+  "dimension": "objection",
+  "value": "trust",
+  "confidence": 0.72
+ },
+ {
+  "ad_id": "62a6f4ba-4470-41df-8f4c-52f57e4a0bae",
+  "workspace_id": "local",
+  "dimension": "cta",
+  "value": "signup",
+  "confidence": 0.79
+ },
+ {
+  "ad_id": "a825422f-b8f0-4914-8496-ea76e30943ac",
+  "workspace_id": "local",
+  "dimension": "format",
+  "value": "graphic",
+  "confidence": 0.95
+ },
+ {
+  "ad_id": "a825422f-b8f0-4914-8496-ea76e30943ac",
+  "workspace_id": "local",
+  "dimension": "hook",
+  "value": "offer",
+  "confidence": 0.85
+ },
+ {
+  "ad_id": "a825422f-b8f0-4914-8496-ea76e30943ac",
+  "workspace_id": "local",
+  "dimension": "angle",
+  "value": "price",
+  "confidence": 0.69
+ },
+ {
+  "ad_id": "a825422f-b8f0-4914-8496-ea76e30943ac",
+  "workspace_id": "local",
+  "dimension": "offer",
+  "value": "discount",
+  "confidence": 0.91
+ },
+ {
+  "ad_id": "a825422f-b8f0-4914-8496-ea76e30943ac",
+  "workspace_id": "local",
+  "dimension": "proof",
+  "value": "numbers",
+  "confidence": 0.66
+ },
+ {
+  "ad_id": "a825422f-b8f0-4914-8496-ea76e30943ac",
+  "workspace_id": "local",
+  "dimension": "objection",
+  "value": "price",
+  "confidence": 0.87
+ },
+ {
+  "ad_id": "a825422f-b8f0-4914-8496-ea76e30943ac",
+  "workspace_id": "local",
+  "dimension": "cta",
+  "value": "buy",
+  "confidence": 0.9
+ },
+ {
+  "ad_id": "3d0f55f1-fdd1-40dd-84a5-1dd1c13c4111",
+  "workspace_id": "local",
+  "dimension": "format",
+  "value": "founder",
+  "confidence": 0.86
+ },
+ {
+  "ad_id": "3d0f55f1-fdd1-40dd-84a5-1dd1c13c4111",
+  "workspace_id": "local",
+  "dimension": "hook",
+  "value": "result",
+  "confidence": 0.82
+ },
+ {
+  "ad_id": "3d0f55f1-fdd1-40dd-84a5-1dd1c13c4111",
+  "workspace_id": "local",
+  "dimension": "angle",
+  "value": "business_growth",
+  "confidence": 0.73
+ },
+ {
+  "ad_id": "3d0f55f1-fdd1-40dd-84a5-1dd1c13c4111",
+  "workspace_id": "local",
+  "dimension": "offer",
+  "value": "free_resource",
+  "confidence": 0.75
+ },
+ {
+  "ad_id": "3d0f55f1-fdd1-40dd-84a5-1dd1c13c4111",
+  "workspace_id": "local",
+  "dimension": "proof",
+  "value": "source",
+  "confidence": 0.78
+ },
+ {
+  "ad_id": "3d0f55f1-fdd1-40dd-84a5-1dd1c13c4111",
+  "workspace_id": "local",
+  "dimension": "objection",
+  "value": "effectiveness",
+  "confidence": 0.71
+ },
+ {
+  "ad_id": "3d0f55f1-fdd1-40dd-84a5-1dd1c13c4111",
+  "workspace_id": "local",
+  "dimension": "cta",
+  "value": "learn",
+  "confidence": 0.91
+ },
+ {
+  "ad_id": "17ac3a35-e853-4485-8c42-d575f203075d",
+  "workspace_id": "local",
+  "dimension": "format",
+  "value": "comparison",
+  "confidence": 0.86
+ },
+ {
+  "ad_id": "17ac3a35-e853-4485-8c42-d575f203075d",
+  "workspace_id": "local",
+  "dimension": "hook",
+  "value": "mistake",
+  "confidence": 0.95
+ },
+ {
+  "ad_id": "17ac3a35-e853-4485-8c42-d575f203075d",
+  "workspace_id": "local",
+  "dimension": "angle",
+  "value": "convenience",
+  "confidence": 0.89
+ },
+ {
+  "ad_id": "17ac3a35-e853-4485-8c42-d575f203075d",
+  "workspace_id": "local",
+  "dimension": "offer",
+  "value": "trial",
+  "confidence": 0.77
+ },
+ {
+  "ad_id": "17ac3a35-e853-4485-8c42-d575f203075d",
+  "workspace_id": "local",
+  "dimension": "proof",
+  "value": "comparison",
+  "confidence": 0.89
+ },
+ {
+  "ad_id": "17ac3a35-e853-4485-8c42-d575f203075d",
+  "workspace_id": "local",
+  "dimension": "objection",
+  "value": "effectiveness",
+  "confidence": 0.68
+ },
+ {
+  "ad_id": "17ac3a35-e853-4485-8c42-d575f203075d",
+  "workspace_id": "local",
+  "dimension": "cta",
+  "value": "signup",
+  "confidence": 0.77
+ },
+ {
+  "ad_id": "3470931f-1747-4ab8-8fa9-4b61d062933c",
+  "workspace_id": "local",
+  "dimension": "format",
+  "value": "talking_head",
+  "confidence": 0.83
+ },
+ {
+  "ad_id": "3470931f-1747-4ab8-8fa9-4b61d062933c",
+  "workspace_id": "local",
+  "dimension": "hook",
+  "value": "curiosity",
+  "confidence": 0.92
+ },
+ {
+  "ad_id": "3470931f-1747-4ab8-8fa9-4b61d062933c",
+  "workspace_id": "local",
+  "dimension": "angle",
+  "value": "education",
+  "confidence": 0.67
+ },
+ {
+  "ad_id": "3470931f-1747-4ab8-8fa9-4b61d062933c",
+  "workspace_id": "local",
+  "dimension": "offer",
+  "value": "workshop",
+  "confidence": 0.85
+ },
+ {
+  "ad_id": "3470931f-1747-4ab8-8fa9-4b61d062933c",
+  "workspace_id": "local",
+  "dimension": "proof",
+  "value": "none",
+  "confidence": 0.59
+ },
+ {
+  "ad_id": "3470931f-1747-4ab8-8fa9-4b61d062933c",
+  "workspace_id": "local",
+  "dimension": "objection",
+  "value": "none",
+  "confidence": 0.66
+ },
+ {
+  "ad_id": "3470931f-1747-4ab8-8fa9-4b61d062933c",
+  "workspace_id": "local",
+  "dimension": "cta",
+  "value": "signup",
+  "confidence": 0.88
+ },
+ {
+  "ad_id": "85c4358c-567a-49e4-8644-4eda39abf9f5",
+  "workspace_id": "local",
+  "dimension": "format",
+  "value": "graphic",
+  "confidence": 0.87
+ },
+ {
+  "ad_id": "85c4358c-567a-49e4-8644-4eda39abf9f5",
+  "workspace_id": "local",
+  "dimension": "hook",
+  "value": "result",
+  "confidence": 0.87
+ },
+ {
+  "ad_id": "85c4358c-567a-49e4-8644-4eda39abf9f5",
+  "workspace_id": "local",
+  "dimension": "angle",
+  "value": "business_growth",
+  "confidence": 0.89
+ },
+ {
+  "ad_id": "85c4358c-567a-49e4-8644-4eda39abf9f5",
+  "workspace_id": "local",
+  "dimension": "offer",
+  "value": "none",
+  "confidence": 0.78
+ },
+ {
+  "ad_id": "85c4358c-567a-49e4-8644-4eda39abf9f5",
+  "workspace_id": "local",
+  "dimension": "proof",
+  "value": "numbers",
+  "confidence": 0.63
+ },
+ {
+  "ad_id": "85c4358c-567a-49e4-8644-4eda39abf9f5",
+  "workspace_id": "local",
+  "dimension": "objection",
+  "value": "effectiveness",
+  "confidence": 0.7
+ },
+ {
+  "ad_id": "85c4358c-567a-49e4-8644-4eda39abf9f5",
+  "workspace_id": "local",
+  "dimension": "cta",
+  "value": "learn",
+  "confidence": 0.78
+ },
+ {
+  "ad_id": "636d1462-c739-480f-8081-dd00a0152733",
+  "workspace_id": "local",
+  "dimension": "format",
+  "value": "testimonial",
+  "confidence": 0.78
+ },
+ {
+  "ad_id": "636d1462-c739-480f-8081-dd00a0152733",
+  "workspace_id": "local",
+  "dimension": "hook",
+  "value": "curiosity",
+  "confidence": 0.85
+ },
+ {
+  "ad_id": "636d1462-c739-480f-8081-dd00a0152733",
+  "workspace_id": "local",
+  "dimension": "angle",
+  "value": "education",
+  "confidence": 0.94
+ },
+ {
+  "ad_id": "636d1462-c739-480f-8081-dd00a0152733",
+  "workspace_id": "local",
+  "dimension": "offer",
+  "value": "course",
+  "confidence": 0.8
+ },
+ {
+  "ad_id": "636d1462-c739-480f-8081-dd00a0152733",
+  "workspace_id": "local",
+  "dimension": "proof",
+  "value": "testimonial",
+  "confidence": 0.75
+ },
+ {
+  "ad_id": "636d1462-c739-480f-8081-dd00a0152733",
+  "workspace_id": "local",
+  "dimension": "objection",
+  "value": "none",
+  "confidence": 0.55
+ },
+ {
+  "ad_id": "636d1462-c739-480f-8081-dd00a0152733",
+  "workspace_id": "local",
+  "dimension": "cta",
+  "value": "book",
+  "confidence": 0.8
+ },
+ {
+  "ad_id": "64e61339-6843-438b-87b9-cf4fadf7a748",
+  "workspace_id": "local",
+  "dimension": "format",
+  "value": "creator_demo",
+  "confidence": 0.81
+ },
+ {
+  "ad_id": "64e61339-6843-438b-87b9-cf4fadf7a748",
+  "workspace_id": "local",
+  "dimension": "hook",
+  "value": "direct",
+  "confidence": 0.91
+ },
+ {
+  "ad_id": "64e61339-6843-438b-87b9-cf4fadf7a748",
+  "workspace_id": "local",
+  "dimension": "angle",
+  "value": "convenience",
+  "confidence": 0.85
+ },
+ {
+  "ad_id": "64e61339-6843-438b-87b9-cf4fadf7a748",
+  "workspace_id": "local",
+  "dimension": "offer",
+  "value": "trial",
+  "confidence": 0.96
+ },
+ {
+  "ad_id": "64e61339-6843-438b-87b9-cf4fadf7a748",
+  "workspace_id": "local",
+  "dimension": "proof",
+  "value": "demo",
+  "confidence": 0.58
+ },
+ {
+  "ad_id": "64e61339-6843-438b-87b9-cf4fadf7a748",
+  "workspace_id": "local",
+  "dimension": "objection",
+  "value": "trust",
+  "confidence": 0.64
+ },
+ {
+  "ad_id": "64e61339-6843-438b-87b9-cf4fadf7a748",
+  "workspace_id": "local",
+  "dimension": "cta",
+  "value": "signup",
+  "confidence": 0.73
+ },
+ {
+  "ad_id": "aaf68138-02a4-45ea-8dc3-905a18ffeff0",
+  "workspace_id": "local",
+  "dimension": "format",
+  "value": "graphic",
+  "confidence": 0.76
+ },
+ {
+  "ad_id": "aaf68138-02a4-45ea-8dc3-905a18ffeff0",
+  "workspace_id": "local",
+  "dimension": "hook",
+  "value": "offer",
+  "confidence": 0.86
+ },
+ {
+  "ad_id": "aaf68138-02a4-45ea-8dc3-905a18ffeff0",
+  "workspace_id": "local",
+  "dimension": "angle",
+  "value": "price",
+  "confidence": 0.88
+ },
+ {
+  "ad_id": "aaf68138-02a4-45ea-8dc3-905a18ffeff0",
+  "workspace_id": "local",
+  "dimension": "offer",
+  "value": "discount",
+  "confidence": 0.89
+ },
+ {
+  "ad_id": "aaf68138-02a4-45ea-8dc3-905a18ffeff0",
+  "workspace_id": "local",
+  "dimension": "proof",
+  "value": "numbers",
+  "confidence": 0.96
+ },
+ {
+  "ad_id": "aaf68138-02a4-45ea-8dc3-905a18ffeff0",
+  "workspace_id": "local",
+  "dimension": "objection",
+  "value": "price",
+  "confidence": 0.51
+ },
+ {
+  "ad_id": "aaf68138-02a4-45ea-8dc3-905a18ffeff0",
+  "workspace_id": "local",
+  "dimension": "cta",
+  "value": "buy",
+  "confidence": 0.77
+ },
+ {
+  "ad_id": "aa6411eb-cc0f-44fb-8670-4371284055a2",
+  "workspace_id": "local",
+  "dimension": "format",
+  "value": "testimonial",
+  "confidence": 0.77
+ },
+ {
+  "ad_id": "aa6411eb-cc0f-44fb-8670-4371284055a2",
+  "workspace_id": "local",
+  "dimension": "hook",
+  "value": "contradiction",
+  "confidence": 0.85
+ },
+ {
+  "ad_id": "aa6411eb-cc0f-44fb-8670-4371284055a2",
+  "workspace_id": "local",
+  "dimension": "angle",
+  "value": "business_growth",
+  "confidence": 0.76
+ },
+ {
+  "ad_id": "aa6411eb-cc0f-44fb-8670-4371284055a2",
+  "workspace_id": "local",
+  "dimension": "offer",
+  "value": "none",
+  "confidence": 0.92
+ },
+ {
+  "ad_id": "aa6411eb-cc0f-44fb-8670-4371284055a2",
+  "workspace_id": "local",
+  "dimension": "proof",
+  "value": "testimonial",
+  "confidence": 0.74
+ },
+ {
+  "ad_id": "aa6411eb-cc0f-44fb-8670-4371284055a2",
+  "workspace_id": "local",
+  "dimension": "objection",
+  "value": "suitability",
+  "confidence": 0.56
+ },
+ {
+  "ad_id": "aa6411eb-cc0f-44fb-8670-4371284055a2",
+  "workspace_id": "local",
+  "dimension": "cta",
+  "value": "learn",
+  "confidence": 0.95
+ },
+ {
+  "ad_id": "483ab384-f9f6-4346-8cd8-5aa25ba9b80b",
+  "workspace_id": "local",
+  "dimension": "format",
+  "value": "comparison",
+  "confidence": 0.96
+ },
+ {
+  "ad_id": "483ab384-f9f6-4346-8cd8-5aa25ba9b80b",
+  "workspace_id": "local",
+  "dimension": "hook",
+  "value": "mistake",
+  "confidence": 0.82
+ },
+ {
+  "ad_id": "483ab384-f9f6-4346-8cd8-5aa25ba9b80b",
+  "workspace_id": "local",
+  "dimension": "angle",
+  "value": "business_growth",
+  "confidence": 0.89
+ },
+ {
+  "ad_id": "483ab384-f9f6-4346-8cd8-5aa25ba9b80b",
+  "workspace_id": "local",
+  "dimension": "offer",
+  "value": "free_resource",
+  "confidence": 0.75
+ },
+ {
+  "ad_id": "483ab384-f9f6-4346-8cd8-5aa25ba9b80b",
+  "workspace_id": "local",
+  "dimension": "proof",
+  "value": "comparison",
+  "confidence": 0.86
+ },
+ {
+  "ad_id": "483ab384-f9f6-4346-8cd8-5aa25ba9b80b",
+  "workspace_id": "local",
+  "dimension": "objection",
+  "value": "effectiveness",
+  "confidence": 0.51
+ },
+ {
+  "ad_id": "483ab384-f9f6-4346-8cd8-5aa25ba9b80b",
+  "workspace_id": "local",
+  "dimension": "cta",
+  "value": "learn",
+  "confidence": 0.77
+ },
+ {
+  "ad_id": "b908239d-a998-4c66-83b7-bd075b61df97",
+  "workspace_id": "local",
+  "dimension": "format",
+  "value": "graphic",
+  "confidence": 0.81
+ },
+ {
+  "ad_id": "b908239d-a998-4c66-83b7-bd075b61df97",
+  "workspace_id": "local",
+  "dimension": "hook",
+  "value": "result",
+  "confidence": 0.92
+ },
+ {
+  "ad_id": "b908239d-a998-4c66-83b7-bd075b61df97",
+  "workspace_id": "local",
+  "dimension": "angle",
+  "value": "business_growth",
+  "confidence": 0.67
+ },
+ {
+  "ad_id": "b908239d-a998-4c66-83b7-bd075b61df97",
+  "workspace_id": "local",
+  "dimension": "offer",
+  "value": "none",
+  "confidence": 0.84
+ },
+ {
+  "ad_id": "b908239d-a998-4c66-83b7-bd075b61df97",
+  "workspace_id": "local",
+  "dimension": "proof",
+  "value": "numbers",
+  "confidence": 0.59
+ },
+ {
+  "ad_id": "b908239d-a998-4c66-83b7-bd075b61df97",
+  "workspace_id": "local",
+  "dimension": "objection",
+  "value": "effectiveness",
+  "confidence": 0.64
+ },
+ {
+  "ad_id": "b908239d-a998-4c66-83b7-bd075b61df97",
+  "workspace_id": "local",
+  "dimension": "cta",
+  "value": "learn",
+  "confidence": 0.86
+ },
+ {
+  "ad_id": "6c7616be-c65a-4cb1-8e05-29d6f2f73c6b",
+  "workspace_id": "local",
+  "dimension": "format",
+  "value": "founder",
+  "confidence": 0.85
+ },
+ {
+  "ad_id": "6c7616be-c65a-4cb1-8e05-29d6f2f73c6b",
+  "workspace_id": "local",
+  "dimension": "hook",
+  "value": "direct",
+  "confidence": 0.94
+ },
+ {
+  "ad_id": "6c7616be-c65a-4cb1-8e05-29d6f2f73c6b",
+  "workspace_id": "local",
+  "dimension": "angle",
+  "value": "education",
+  "confidence": 0.88
+ },
+ {
+  "ad_id": "6c7616be-c65a-4cb1-8e05-29d6f2f73c6b",
+  "workspace_id": "local",
+  "dimension": "offer",
+  "value": "course",
+  "confidence": 0.75
+ },
+ {
+  "ad_id": "6c7616be-c65a-4cb1-8e05-29d6f2f73c6b",
+  "workspace_id": "local",
+  "dimension": "proof",
+  "value": "source",
+  "confidence": 0.89
+ },
+ {
+  "ad_id": "6c7616be-c65a-4cb1-8e05-29d6f2f73c6b",
+  "workspace_id": "local",
+  "dimension": "objection",
+  "value": "trust",
+  "confidence": 0.7
+ },
+ {
+  "ad_id": "6c7616be-c65a-4cb1-8e05-29d6f2f73c6b",
+  "workspace_id": "local",
+  "dimension": "cta",
+  "value": "book",
+  "confidence": 0.78
+ },
+ {
+  "ad_id": "fb5f568a-49a0-4c14-8c58-ac5e223d7f02",
+  "workspace_id": "local",
+  "dimension": "format",
+  "value": "talking_head",
+  "confidence": 0.8
+ },
+ {
+  "ad_id": "fb5f568a-49a0-4c14-8c58-ac5e223d7f02",
+  "workspace_id": "local",
+  "dimension": "hook",
+  "value": "curiosity",
+  "confidence": 0.93
+ },
+ {
+  "ad_id": "fb5f568a-49a0-4c14-8c58-ac5e223d7f02",
+  "workspace_id": "local",
+  "dimension": "angle",
+  "value": "business_growth",
+  "confidence": 0.62
+ },
+ {
+  "ad_id": "fb5f568a-49a0-4c14-8c58-ac5e223d7f02",
+  "workspace_id": "local",
+  "dimension": "offer",
+  "value": "free_resource",
+  "confidence": 0.87
+ },
+ {
+  "ad_id": "fb5f568a-49a0-4c14-8c58-ac5e223d7f02",
+  "workspace_id": "local",
+  "dimension": "proof",
+  "value": "none",
+  "confidence": 0.79
+ },
+ {
+  "ad_id": "fb5f568a-49a0-4c14-8c58-ac5e223d7f02",
+  "workspace_id": "local",
+  "dimension": "objection",
+  "value": "none",
+  "confidence": 0.61
+ },
+ {
+  "ad_id": "fb5f568a-49a0-4c14-8c58-ac5e223d7f02",
+  "workspace_id": "local",
+  "dimension": "cta",
+  "value": "learn",
+  "confidence": 0.84
+ },
+ {
+  "ad_id": "f9089cb1-dbc1-4cb0-8149-10a737ef9652",
+  "workspace_id": "local",
+  "dimension": "format",
+  "value": "creator_demo",
+  "confidence": 0.89
+ },
+ {
+  "ad_id": "f9089cb1-dbc1-4cb0-8149-10a737ef9652",
+  "workspace_id": "local",
+  "dimension": "hook",
+  "value": "contradiction",
+  "confidence": 0.76
+ },
+ {
+  "ad_id": "f9089cb1-dbc1-4cb0-8149-10a737ef9652",
+  "workspace_id": "local",
+  "dimension": "angle",
+  "value": "price",
+  "confidence": 0.93
+ },
+ {
+  "ad_id": "f9089cb1-dbc1-4cb0-8149-10a737ef9652",
+  "workspace_id": "local",
+  "dimension": "offer",
+  "value": "discount",
+  "confidence": 0.84
+ },
+ {
+  "ad_id": "f9089cb1-dbc1-4cb0-8149-10a737ef9652",
+  "workspace_id": "local",
+  "dimension": "proof",
+  "value": "demo",
+  "confidence": 0.68
+ },
+ {
+  "ad_id": "f9089cb1-dbc1-4cb0-8149-10a737ef9652",
+  "workspace_id": "local",
+  "dimension": "objection",
+  "value": "suitability",
+  "confidence": 0.72
+ },
+ {
+  "ad_id": "f9089cb1-dbc1-4cb0-8149-10a737ef9652",
+  "workspace_id": "local",
+  "dimension": "cta",
+  "value": "buy",
+  "confidence": 0.79
+ },
+ {
+  "ad_id": "2bbee59e-36e9-4e14-8ea8-e7f6d207da1e",
+  "workspace_id": "local",
+  "dimension": "format",
+  "value": "testimonial",
+  "confidence": 0.81
+ },
+ {
+  "ad_id": "2bbee59e-36e9-4e14-8ea8-e7f6d207da1e",
+  "workspace_id": "local",
+  "dimension": "hook",
+  "value": "result",
+  "confidence": 0.93
+ },
+ {
+  "ad_id": "2bbee59e-36e9-4e14-8ea8-e7f6d207da1e",
+  "workspace_id": "local",
+  "dimension": "angle",
+  "value": "business_growth",
+  "confidence": 0.62
+ },
+ {
+  "ad_id": "2bbee59e-36e9-4e14-8ea8-e7f6d207da1e",
+  "workspace_id": "local",
+  "dimension": "offer",
+  "value": "none",
+  "confidence": 0.88
+ },
+ {
+  "ad_id": "2bbee59e-36e9-4e14-8ea8-e7f6d207da1e",
+  "workspace_id": "local",
+  "dimension": "proof",
+  "value": "testimonial",
+  "confidence": 0.95
+ },
+ {
+  "ad_id": "2bbee59e-36e9-4e14-8ea8-e7f6d207da1e",
+  "workspace_id": "local",
+  "dimension": "objection",
+  "value": "effectiveness",
+  "confidence": 0.59
+ },
+ {
+  "ad_id": "2bbee59e-36e9-4e14-8ea8-e7f6d207da1e",
+  "workspace_id": "local",
+  "dimension": "cta",
+  "value": "learn",
+  "confidence": 0.83
+ },
+ {
+  "ad_id": "61a8d5b1-db00-4786-8b32-dd165cee5f3e",
+  "workspace_id": "local",
+  "dimension": "format",
+  "value": "graphic",
+  "confidence": 0.84
+ },
+ {
+  "ad_id": "61a8d5b1-db00-4786-8b32-dd165cee5f3e",
+  "workspace_id": "local",
+  "dimension": "hook",
+  "value": "mistake",
+  "confidence": 0.96
+ },
+ {
+  "ad_id": "61a8d5b1-db00-4786-8b32-dd165cee5f3e",
+  "workspace_id": "local",
+  "dimension": "angle",
+  "value": "business_growth",
+  "confidence": 0.84
+ },
+ {
+  "ad_id": "61a8d5b1-db00-4786-8b32-dd165cee5f3e",
+  "workspace_id": "local",
+  "dimension": "offer",
+  "value": "free_resource",
+  "confidence": 0.79
+ },
+ {
+  "ad_id": "61a8d5b1-db00-4786-8b32-dd165cee5f3e",
+  "workspace_id": "local",
+  "dimension": "proof",
+  "value": "numbers",
+  "confidence": 0.84
+ },
+ {
+  "ad_id": "61a8d5b1-db00-4786-8b32-dd165cee5f3e",
+  "workspace_id": "local",
+  "dimension": "objection",
+  "value": "effectiveness",
+  "confidence": 0.65
+ },
+ {
+  "ad_id": "61a8d5b1-db00-4786-8b32-dd165cee5f3e",
+  "workspace_id": "local",
+  "dimension": "cta",
+  "value": "learn",
+  "confidence": 0.74
+ }
+]

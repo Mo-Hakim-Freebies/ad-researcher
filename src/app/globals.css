@@ -1,0 +1,1762 @@
+@import "tailwindcss";
+
+/* ————————————————————————————————————————————————
+   Ad Researcher — design tokens
+
+   Three colours: white/near-white surfaces, electric lime, near-black ink.
+   Lime is a FILL, never text — #7fff00 on white is ~1.3:1, unreadable. So
+   anything sitting on lime uses --ink, and accent text is ink too.
+   Every component reads these names, so the product rebrands from here.
+   ———————————————————————————————————————————————— */
+
+:root {
+  /* Surfaces — page is Apple white, boxes are the light grey with a border */
+  --paper: #ffffff;
+  --paper-raised: #f5f6f7;
+  --paper-sunken: #ebedef;
+  --paper-deep: #dfe2e5;
+
+  /* Type — near-black for titles, greys for the quieter layers */
+  --ink: #222222;
+  --ink-soft: #6e6e73;
+  --ink-faint: #8e8e93;
+
+  /* Hairlines — strong enough to define a grey box on a white page */
+  --line: #dcdfe2;
+  --line-strong: #c5c9cd;
+
+  /* Accent — electric lime. Named "forest" for token-API continuity. */
+  --forest: #7fff00;
+  --forest-deep: #6ee000;
+  --forest-soft: #b4ff7a;
+  --forest-tint: #f0ffdd;
+  --forest-tint-strong: #ddffb8;
+
+  /* Signals — muted next to the lime so they still read as warnings */
+  --ochre: #9a5b00;        /* your turn / attention */
+  --ochre-tint: #fdf1dc;
+  --clay: #c8271b;         /* stuck / overdue */
+  --clay-tint: #fde6e4;
+  --slate: #4b5563;        /* waiting on us */
+  --slate-tint: #eceef1;
+  --gold: #5b7d00;         /* celebration — a legible sibling of the lime */
+  --gold-tint: #eeffd4;
+
+  /* Status dots. Bright on purpose: these are 8px fills next to black type,
+     never text, so they can be vivid where ochre/clay have to stay legible. */
+  --dot-violet: #7c3aed;   /* waiting on client */
+  --dot-orange: #f97316;   /* waiting on the team */
+  --dot-amber: #eab308;    /* payments scheduled, nothing late */
+
+  /* The four phases, one hue each, so a card's phase reads at a glance. */
+  --phase-foundation: #12924f;
+  --phase-foundation-tint: #d7f5e3;
+  --phase-lead-gen: #7c3aed;
+  --phase-lead-gen-tint: #ede9fe;
+  --phase-traffic: #c2410c;
+  --phase-traffic-tint: #ffedd5;
+  --phase-sales: #1d4ed8;
+  --phase-sales-tint: #dbeafe;
+
+  /* Roadmap levels — Phase › Step › Task. One colour each so a row's depth is
+     legible before you read it. Each is dark enough to carry small type on
+     paper, so the same value works for a rail, a dot, a chip and a label. */
+  /* Four rungs, four hues: Phase › Deliverable › Step › Task. The phase green
+     is deeper than the brand lime on purpose — lime is a fill for buttons and
+     chips, and at dot size on paper it disappears.
+
+     Spread around the wheel rather than picked one at a time: green 150° ·
+     azure 202° · violet 262° · red 350°. Step used to be a burnt orange, which
+     sat 36° from the task rose — close enough that two adjacent rails read as
+     the same colour, which is the one thing this palette exists to prevent.
+     The warm band was already crowded by ochre (your turn) and clay (overdue),
+     so Step moved to the empty side of the wheel instead. */
+  --level-phase: #12924f;
+  --level-phase-tint: #d7f5e3;
+  --level-deliverable: #7c3aed;
+  --level-deliverable-tint: #ede9fe;
+  --level-step: #0369a1;
+  --level-step-tint: #e0f2fe;
+  --level-task: #dc2626;
+  --level-task-tint: #fee2e2;
+
+  /* Role green, independent of the accent so the admin banner stays
+     distinguishable from the red client-preview one. */
+  --success: #12924f;
+  --success-tint: #d7f5e3;
+
+  /* Third-party marks keep their owners' colours: Stripe's blurple, used only
+     behind its own logo. */
+  --stripe: #635bff;
+
+  --ring: rgba(34, 34, 34, 0.45);
+
+  /* How round a box and a field are. Under their own names so a scope can
+     change them: Ad Researcher's looks do. */
+  --card-radius: 0.875rem;
+  --field-radius: 0.625rem;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-raised: var(--paper-raised);
+  --color-paper-sunken: var(--paper-sunken);
+  --color-paper-deep: var(--paper-deep);
+
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+
+  --color-forest: var(--forest);
+  --color-forest-deep: var(--forest-deep);
+  --color-forest-soft: var(--forest-soft);
+  --color-forest-tint: var(--forest-tint);
+  --color-forest-tint-strong: var(--forest-tint-strong);
+
+  --color-ochre: var(--ochre);
+  --color-ochre-tint: var(--ochre-tint);
+  --color-clay: var(--clay);
+  --color-clay-tint: var(--clay-tint);
+  --color-slate: var(--slate);
+  --color-slate-tint: var(--slate-tint);
+  --color-gold: var(--gold);
+  --color-gold-tint: var(--gold-tint);
+
+  --color-success: var(--success);
+  --color-success-tint: var(--success-tint);
+
+  --color-phase-foundation: var(--phase-foundation);
+  --color-phase-foundation-tint: var(--phase-foundation-tint);
+  --color-phase-lead-gen: var(--phase-lead-gen);
+  --color-phase-lead-gen-tint: var(--phase-lead-gen-tint);
+  --color-phase-traffic: var(--phase-traffic);
+  --color-phase-traffic-tint: var(--phase-traffic-tint);
+  --color-phase-sales: var(--phase-sales);
+  --color-phase-sales-tint: var(--phase-sales-tint);
+
+  --color-level-phase: var(--level-phase);
+  --color-level-phase-tint: var(--level-phase-tint);
+  --color-level-deliverable: var(--level-deliverable);
+  --color-level-deliverable-tint: var(--level-deliverable-tint);
+  --color-level-step: var(--level-step);
+  --color-level-step-tint: var(--level-step-tint);
+  --color-level-task: var(--level-task);
+  --color-level-task-tint: var(--level-task-tint);
+
+  --color-stripe: var(--stripe);
+  --color-dot-violet: var(--dot-violet);
+  --color-dot-orange: var(--dot-orange);
+  --color-dot-amber: var(--dot-amber);
+
+  --font-display: var(--font-inter), "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-inter), "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-mono-face), "SFMono-Regular", Menlo, monospace;
+
+  --radius-card: var(--card-radius);
+  --radius-field: var(--field-radius);
+
+  /* Boxes are defined by their border and fill, so shadows stay whisper-light */
+  --shadow-card: 0 1px 2px rgba(34, 34, 34, 0.04);
+  --shadow-pop: 0 2px 6px rgba(34, 34, 34, 0.06), 0 14px 34px rgba(34, 34, 34, 0.1);
+}
+
+/* Base */
+html {
+  height: 100%;
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-inter), "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--forest);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* The display face is a geometric sans now — accents get weight and colour
+   instead of italics. Unlayered, so it wins over the `italic` utility. */
+h1 em,
+h2 em,
+h3 em,
+.font-display em {
+  font-style: normal;
+  font-weight: 800;
+}
+
+/* Titles are bold black by default — the type hierarchy carries the design
+   now that the accent is a fill rather than a text colour. */
+h1,
+h2,
+h3 {
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+/* Editorial numerals for data */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* A row that scrolls sideways on a phone, without a scrollbar saying so. */
+.scrollbar-none {
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* A phone zooms the whole page in when a field under 16px takes focus, and
+   the layout lurches sideways. On a touch screen every field is 16px, whatever
+   size it is on a desktop. Unlayered on purpose: it has to beat the utilities. */
+@media (max-width: 639px) and (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+/* Grain retired with the paper palette — surfaces are flat now. Kept as a
+   no-op so the .grain class on existing layouts stays harmless. */
+.grain {
+  position: relative;
+}
+
+/* Hairline divider with center-fade, for editorial section breaks */
+.rule-fade {
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--line-strong), transparent);
+}
+
+/* Simple markdown body (call summaries, descriptions) */
+.prose-app {
+  line-height: 1.65;
+  color: var(--ink);
+}
+.prose-app p { margin: 0.5rem 0; }
+.prose-app h1, .prose-app h2, .prose-app h3 {
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-weight: 550;
+  margin: 1rem 0 0.35rem;
+}
+.prose-app ul, .prose-app ol { padding-left: 1.25rem; margin: 0.5rem 0; }
+.prose-app ul { list-style: disc; }
+.prose-app ol { list-style: decimal; }
+.prose-app a { color: var(--forest); text-decoration: underline; text-underline-offset: 3px; }
+.prose-app strong { font-weight: 600; }
+.prose-app code {
+  font-family: var(--font-spline-mono), monospace;
+  font-size: 0.875em;
+  background: var(--paper-sunken);
+  padding: 0.1em 0.35em;
+  border-radius: 0.35em;
+}
+
+@keyframes momentum-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+/* Motion for the sales chart and its loading state. Each runs once, from
+   first paint — no script has to wake up for the chart to draw itself in —
+   and "backwards" means each element sits at its first frame while it waits
+   for its delay, then is left alone once it's done. The reduced-motion rule
+   below shortens all of them to nothing. */
+@theme {
+  --animate-chart-reveal: chart-reveal 1.2s cubic-bezier(0.5, 0, 0.2, 1) backwards;
+  --animate-fade-in: fade-in 0.5s ease-out backwards;
+  --animate-fade-up: fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  --animate-shimmer: shimmer 1.4s linear infinite;
+  --animate-sheet-up: sheet-up 0.34s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  --animate-pop: pop 0.18s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+
+  /* Wipes left to right, like a pen drawing the line. */
+  @keyframes chart-reveal {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0 0 0 0); }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(8px); }
+  }
+  /* A phone's bottom sheet sliding up into view. */
+  @keyframes sheet-up {
+    from { transform: translateY(100%); }
+  }
+  /* A menu dropping open from its button — quick, so it never keeps you waiting. */
+  @keyframes pop {
+    from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  }
+  /* A soft band of light sliding across a placeholder. */
+  @keyframes shimmer {
+    from { background-position: 150% 0; }
+    to { background-position: -50% 0; }
+  }
+}
+
+/* Children of .stagger rise in one after another — the Overview's cards.
+   Each child's delay sits in --stagger, so something inside it (a count-up)
+   can wait its turn too. Plain CSS, so it runs from the first paint. */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+}
+.stagger > * {
+  animation: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: var(--stagger, 0ms);
+}
+.stagger > :nth-child(2) { --stagger: 70ms; }
+.stagger > :nth-child(3) { --stagger: 140ms; }
+.stagger > :nth-child(4) { --stagger: 210ms; }
+.stagger > :nth-child(5) { --stagger: 280ms; }
+.stagger > :nth-child(n + 6) { --stagger: 350ms; }
+
+/* A whole number that counts up from zero, in CSS alone. Being CSS, it runs
+   from the first paint: the figure never shows its final value and then
+   snaps back to count, which a script started after loading would do. The
+   element carries the number in --to and draws it with ::after; keep the
+   real number beside it for screen readers. */
+@property --tally {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+@keyframes tally {
+  from { --tally: 0; }
+}
+.tally {
+  --tally: var(--to);
+  counter-reset: tally var(--tally);
+  animation: tally 1s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: calc(var(--stagger, 0ms) + 150ms);
+}
+.tally::after {
+  content: counter(tally);
+}
+
+/* A progress bar filling up from empty when its card arrives — the same
+   left-to-right reveal as the sales chart, waiting for its card's turn. */
+@keyframes bar-grow {
+  /* Both ends spelled out: a clip can't blend into "none", only into
+     another inset, so a missing "to" would snap instead of fill. */
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+.bar-grow {
+  animation: bar-grow 0.9s cubic-bezier(0.5, 0, 0.2, 1) backwards;
+  animation-delay: calc(var(--stagger, 0ms) + 200ms);
+}
+
+/* Reduced motion: no movement, and no waiting either — a delayed entrance
+   would only make things appear late. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}
+
+/* ————————————————————————————————————————————————
+   AI Office — the isometric room on /admin/office.
+   Its own palette, scoped to .ai-office so it can switch to a night shift
+   without the rest of the app (which is light-only) noticing. Inside the
+   dark scope the app's tokens are redefined too, so bg-paper / text-ink in
+   the sidebar follow along.
+   ———————————————————————————————————————————————— */
+.ai-office {
+  --o-floor: #f3f4f1;
+  --o-floor-line: #e3e5e0;
+  --o-wall-back: #eceeea;
+  --o-wall-side: #e2e5e0;
+  --o-wall-top: #d4d8d2;
+  --o-skirting: #d0d4ce;
+  --o-window: #dfeef4;
+  --o-window-frame: #c9cfcb;
+  --o-desk-top: #ffffff;
+  --o-desk-front: #e7e9e6;
+  --o-desk-side: #d9dcd8;
+  --o-monitor: #2a2d31;
+  --o-screen-off: #3b4046;
+  --o-screen-on: #c8ff8f;
+  --o-screen-wait: #ffe08a;
+  --o-chair: #3a3f45;
+  --o-chair-dark: #2a2e33;
+  --o-plant: #5f8f5a;
+  --o-plant-dark: #4a7446;
+  --o-pot: #c9b9a4;
+  --o-shadow: rgba(34, 34, 34, 0.1);
+  --o-wallscreen: #1c1f23;
+  --o-wallscreen-ink: #f2f4f0;
+  --o-wallscreen-soft: #9aa29a;
+  --o-zone-ops: rgba(124, 58, 237, 0.07);
+  --o-zone-tech: rgba(3, 105, 161, 0.07);
+  --o-zone-marketing: rgba(127, 255, 0, 0.14);
+  --o-zone-sales: rgba(194, 65, 12, 0.07);
+  --o-zone-lounge: rgba(180, 140, 90, 0.08);
+  --o-rug: #e6dccd;
+  --o-rug-edge: #d8ccb9;
+  --o-sofa: #8fa39a;
+  --o-sofa-dark: #74877e;
+  --o-sofa-side: #667870;
+  --o-book-1: #c96f4a;
+  --o-book-2: #4a7fc9;
+  --o-book-3: #e2b33c;
+  --o-stage: #eceee9;
+  --o-zone-ink: rgba(34, 34, 34, 0.42);
+
+  --o-status-working: #6ee000;
+  --o-status-waiting: #eab308;
+  --o-status-idle: #9ca3af;
+  --o-status-done: #12924f;
+
+  /* figures — shirt, hair, skin per roster `look` */
+  --o-shirt-0: #54707a; --o-hair-0: #2c2f33; --o-skin-0: #f0e2d2;
+  --o-shirt-1: #6f8a6e; --o-hair-1: #2c3a31; --o-skin-1: #e9d3bd;
+  --o-shirt-2: #222222; --o-hair-2: #4b4636; --o-skin-2: #f2e5d5;
+  --o-shirt-3: #6a6480; --o-hair-3: #3e2f28; --o-skin-3: #d9b99b;
+  --o-shirt-4: #8a6a5c; --o-hair-4: #cfae6e; --o-skin-4: #f2e5d5;
+  --o-shirt-5: #9a5b00; --o-hair-5: #1f1f1f; --o-skin-5: #c99c7a;
+  --o-shirt-6: #b8b2a9; --o-hair-6: #33403a; --o-skin-6: #eedfcd;
+  --o-collar: #f4f5f1;
+}
+
+.ai-office[data-theme="dark"] {
+  --paper: #0f1113;
+  --paper-raised: #171a1d;
+  --paper-sunken: #1f2327;
+  --paper-deep: #2a2f34;
+  --ink: #f2f4f0;
+  --ink-soft: #a5aca5;
+  --ink-faint: #7d847d;
+  --line: #2a2f34;
+  --line-strong: #3a4046;
+  --forest-tint: #1d2a10;
+  --forest-tint-strong: #27390f;
+  --ochre: #f0b44c;
+  --ochre-tint: #2e2412;
+  --slate: #b8c0cc;
+  --slate-tint: #23272c;
+  --gold: #b4ff7a;
+  --gold-tint: #1d2a10;
+  --clay: #ff7a6e;
+  --clay-tint: #2f1715;
+
+  --o-floor: #1a1d20;
+  --o-floor-line: #23272b;
+  --o-wall-back: #202428;
+  --o-wall-side: #181b1e;
+  --o-wall-top: #2b3035;
+  --o-skirting: #2b3035;
+  --o-window: #1d3040;
+  --o-window-frame: #30363c;
+  --o-desk-top: #2e3338;
+  --o-desk-front: #23272b;
+  --o-desk-side: #1b1e21;
+  --o-monitor: #0b0c0d;
+  --o-screen-off: #22272c;
+  --o-chair: #111315;
+  --o-chair-dark: #0a0b0c;
+  --o-pot: #4a443c;
+  --o-shadow: rgba(0, 0, 0, 0.35);
+  --o-wallscreen: #0a0c0d;
+  --o-zone-ops: rgba(124, 58, 237, 0.13);
+  --o-zone-tech: rgba(56, 160, 220, 0.12);
+  --o-zone-marketing: rgba(127, 255, 0, 0.09);
+  --o-zone-sales: rgba(249, 115, 22, 0.11);
+  --o-zone-lounge: rgba(200, 160, 110, 0.08);
+  --o-rug: #2a2621;
+  --o-rug-edge: #332e27;
+  --o-sofa: #3d4a45;
+  --o-sofa-dark: #303a36;
+  --o-sofa-side: #27302c;
+  --o-book-1: #a85a3b;
+  --o-book-2: #3b67a8;
+  --o-book-3: #b8912f;
+  --o-stage: #16191b;
+  --o-zone-ink: rgba(242, 244, 240, 0.4);
+  --o-collar: #d9dcd5;
+  color-scheme: dark;
+}
+
+@keyframes office-pulse {
+  0% { transform: scale(0.6); opacity: 0.7; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+@keyframes office-type {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1.2px); }
+}
+@keyframes office-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+@keyframes office-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+.ai-office .o-pulse { transform-box: fill-box; transform-origin: center; animation: office-pulse 2.2s ease-out infinite; }
+.ai-office .o-type { animation: office-type 0.5s ease-in-out infinite; }
+.ai-office .o-blink { animation: office-blink 1.6s ease-in-out infinite; }
+.ai-office .o-bob { animation: office-bob 2.4s ease-in-out infinite; }
+.ai-office[data-paused="true"] .o-pulse,
+.ai-office[data-paused="true"] .o-type,
+.ai-office[data-paused="true"] .o-blink,
+.ai-office[data-paused="true"] .o-bob { animation-play-state: paused; }
+
+/* AI Office — agent drawer */
+@keyframes office-drawer-in {
+  from { transform: translateY(24px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@media (min-width: 40rem) {
+  @keyframes office-drawer-in {
+    from { transform: translateX(32px); opacity: 0; }
+    to { transform: none; opacity: 1; }
+  }
+}
+.office-drawer { animation: office-drawer-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+@media (prefers-reduced-motion: reduce) { .office-drawer { animation: none; } }
+
+/* AI Office — free-roam canvas */
+.o-roam { touch-action: none; cursor: grab; overscroll-behavior: contain; }
+.o-roam[data-dragging="true"] { cursor: grabbing; }
+.o-roam[data-dragging="true"] a { cursor: grabbing; }
+.o-cam { transform-origin: 0 0; will-change: transform; }
+.o-cam[data-ease="true"] { transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
+/* The HUD floats over a room that redraws every frame, so every glass panel is
+   blurred again every frame: a light blur, a little more paper to keep it legible. */
+.o-glass {
+  background: color-mix(in oklab, var(--paper) 82%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid color-mix(in oklab, var(--line-strong) 55%, transparent);
+  box-shadow: var(--shadow-pop);
+}
+@media (prefers-reduced-motion: reduce) { .o-cam[data-ease="true"] { transition: none; } }
+
+/* ——— AI Office 3D: floating name tags, bubbles ——— */
+.ai-office .o3-tag {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  padding: 3px 9px 3px 7px;
+  border-radius: 999px;
+  font: 600 11px/1.3 var(--font-sans, system-ui), sans-serif;
+  color: var(--ink);
+  background: color-mix(in oklab, var(--paper) 82%, transparent);
+  border: 1px solid color-mix(in oklab, var(--line) 80%, transparent);
+  box-shadow: 0 4px 14px -6px rgb(0 0 0 / 0.35);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+  user-select: none;
+}
+.ai-office .o3-ago {
+  font-weight: 500;
+  font-size: 10px;
+  color: var(--ink-faint, #8a8f98);
+  padding-left: 5px;
+  margin-left: 1px;
+  border-left: 1px solid color-mix(in oklab, var(--line) 90%, transparent);
+}
+.ai-office .o3-tag[data-stale] .o3-ago {
+  color: #c98a1a;
+}
+.ai-office .o3-tag[data-away] {
+  opacity: 0.82;
+  filter: grayscale(0.35);
+}
+.ai-office .o3-tag[data-on] {
+  transform: translateY(-3px) scale(1.06);
+  box-shadow: 0 8px 22px -8px rgb(0 0 0 / 0.5);
+}
+.ai-office .o3-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  box-shadow: 0 0 0 2px color-mix(in oklab, currentColor 0%, transparent), 0 0 8px currentColor;
+}
+.ai-office .o3-bubble {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 6px);
+  translate: -50% 0;
+  display: grid;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 7px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 800;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 6px 16px -6px rgb(0 0 0 / 0.4);
+  animation: o3-float 2.4s ease-in-out infinite;
+}
+.ai-office .o3-bubble::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -7px;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  translate: -30% 0;
+  background: inherit;
+}
+.ai-office .o3-bubble-ask { background: var(--o-status-waiting); color: #1b1300; }
+.ai-office .o3-bubble-call { letter-spacing: 1px; }
+.ai-office[data-paused="true"] .o3-bubble { animation: none; }
+@keyframes o3-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ai-office .o3-bubble { animation: none; }
+}
+.ai-office .o3-sign {
+  font: 800 64px/1 var(--font-display, system-ui), sans-serif;
+  letter-spacing: 0.22em;
+  color: #6ee000;
+  text-shadow: 0 0 18px rgb(110 224 0 / 0.55);
+  white-space: nowrap;
+}
+.ai-office .o3-loading {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-faint);
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+/* AI Office live updates */
+@keyframes o3-feed-in {
+  from { opacity: 0; transform: translateX(-14px); }
+  to { opacity: 1; transform: none; }
+}
+.ai-office .o3-feed-in { animation: o3-feed-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes o3-dot-pulse {
+  0% { box-shadow: 0 0 0 0 currentColor; transform: scale(1.6); }
+  100% { box-shadow: 0 0 0 7px transparent; transform: scale(1); }
+}
+.ai-office .o3-dot-pulse { animation: o3-dot-pulse 1.2s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .ai-office .o3-feed-in, .ai-office .o3-dot-pulse { animation: none; }
+}
+
+/* Ad Researcher's clean views (the C key) hide the app's own bar, so a
+   screen recording shows only the research. */
+html[data-clean-view] [data-admin-chrome] {
+  display: none;
+}
+
+/* ————————————————————————————————————————————————
+   Ad Researcher — the looks.
+
+   The recording studio has four looks, and the one picked there is worn by
+   Ad Researcher's own pages too. A page puts it in data-ad-look on its root,
+   and the app's tokens are redefined inside, the way the AI Office does for
+   its night shift. Light ("reference") is the app as it is, so it needs
+   nothing here.
+
+   The three dark looks share the studio's dark palette: boxes the colour of
+   the app's ink, type the colour of the app's paper, and lime for the
+   accents. Each then adds a touch of its own, further down. (The studio's own
+   stage is a step deeper than these pages, --ad-stage: it's made to be filmed.)
+
+   Only Ad Researcher's own content changes. The app's bar keeps its look;
+   the page behind it and the strip the bar floats on go dark with the content.
+
+   The colours are written out rather than mixed from the tokens. A mix needs
+   color-mix(), and where a browser lacks it the build's stand-in is the first
+   colour of the mix at full strength: white wells and solid lime tints on a
+   dark page. Each value says what it's made of, for the day the brand changes:
+   "paper N%" is that much of the app's paper (#ffffff) over its ink (#222222).
+   ———————————————————————————————————————————————— */
+:root {
+  /* The app's own values under second names. They're worked out here, so
+     they pass down unchanged into a look that changes the first names: type on
+     lime and the studio's stage still need them there. */
+  --portal-paper: var(--paper);
+  --portal-paper-raised: var(--paper-raised);
+  --portal-ink: var(--ink);
+  --portal-ink-soft: var(--ink-soft);
+  --portal-ink-faint: var(--ink-faint);
+  /* A dark look's page: the ink, a third deeper, so the boxes and the bar read as raised. */
+  --ad-night: #161616;
+  /* The recording studio's dark stage: deeper again, close to black, so on a
+     recording the pictures and the lime carry and the boxes on it read as lit. */
+  --ad-stage: #0d0d0d;
+}
+
+[data-ad-look="control"],
+[data-ad-look="flow"],
+[data-ad-look="scanner"] {
+  --paper: var(--ad-night);
+  --paper-raised: var(--portal-ink);
+  --paper-sunken: #343434;        /* paper 8% */
+  --paper-deep: #414141;          /* paper 14% */
+
+  --ink: var(--portal-paper);
+  --ink-soft: #b8b8b8;            /* paper 68% */
+  --ink-faint: var(--portal-ink-faint);
+
+  --line: #414141;                /* paper 14% */
+  --line-strong: #575757;         /* paper 24% */
+
+  --forest-tint: #2d3d1e;         /* lime 12% over the ink */
+  --forest-tint-strong: #354e1b;  /* lime 20% */
+
+  /* The signals, lifted so they read on the dark boxes; each tint is its signal at about 16% over the ink. */
+  --ochre: #f0b44c;
+  --ochre-tint: #433929;
+  --clay: #ff7a6e;
+  --clay-tint: #4a3230;
+  --slate: #b8c0cc;
+  --slate-tint: #37383a;
+  /* On dark, the lime itself is legible, so bars and long-running dots use it. */
+  --gold: var(--forest);
+  --gold-tint: #2d3d1e;
+
+  --ring: rgb(255 255 255 / 0.62);
+
+  color: var(--ink);
+  color-scheme: dark;
+}
+
+/* Lime is still a fill, and what sits on it is still the app's dark ink. */
+:is([data-ad-look="control"], [data-ad-look="flow"], [data-ad-look="scanner"]) :is(.bg-forest, .bg-forest-deep, .bg-forest-soft) {
+  --ink: var(--portal-ink);
+  --ink-soft: var(--portal-ink-soft);
+  --ink-faint: var(--portal-ink-faint);
+}
+:is([data-ad-look="control"], [data-ad-look="flow"], [data-ad-look="scanner"]) ::selection {
+  color: var(--portal-ink);
+}
+/* A window opened over a dark page dims it, rather than washing it out. */
+:is([data-ad-look="control"], [data-ad-look="flow"], [data-ad-look="scanner"]) dialog::backdrop {
+  background-color: rgb(0 0 0 / 0.62);
+}
+/* On dark, the lime can carry a headline's accent, as it does in the studio. */
+:is([data-ad-look="control"], [data-ad-look="flow"], [data-ad-look="scanner"]) :is(h1, h2) em {
+  color: var(--forest);
+}
+
+/* The page behind the content, the strip the app's bar floats on, and the
+   browser's own scrollbar. :has() finds the look from outside it, so this
+   needs no script and is right from the first paint. */
+html:has(:is([data-ad-look="control"], [data-ad-look="flow"], [data-ad-look="scanner"])) {
+  color-scheme: dark;
+}
+body:has(:is([data-ad-look="control"], [data-ad-look="flow"], [data-ad-look="scanner"])) {
+  background-color: var(--ad-night);
+}
+body:has(:is([data-ad-look="control"], [data-ad-look="flow"], [data-ad-look="scanner"])) [data-admin-chrome] {
+  background-color: rgb(22 22 22 / 0.85); /* the night, as see-through as the strip is on white */
+}
+
+/* Control room: squared boxes, labels in mono, and a faint grid on the wall. */
+[data-ad-look="control"] {
+  --card-radius: 0.25rem;
+  --field-radius: 0.1875rem;
+}
+[data-ad-look="control"] .uppercase {
+  font-family: var(--font-mono-face), "SFMono-Regular", Menlo, monospace;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+}
+body:has([data-ad-look="control"]) {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Creative stream: softer boxes, the big figures in lime, and a wash of lime
+   coming in from the corner the images arrive from. */
+[data-ad-look="flow"] {
+  --card-radius: 1.25rem;
+  --field-radius: 0.875rem;
+}
+[data-ad-look="flow"] [data-ad-figure] {
+  color: var(--forest);
+}
+body:has([data-ad-look="flow"]) {
+  background-image: radial-gradient(64rem 34rem at 12% -8%, rgb(127 255 0 / 0.09), transparent 72%);
+  background-repeat: no-repeat;
+}
+
+/* Under the lens: the ad you're looking at is outlined in lime and glows, and
+   a line reads down it once each time you pick one. */
+[data-ad-look="scanner"] [data-ad-picture] {
+  border-color: rgb(127 255 0 / 0.72);
+  box-shadow: 0 0 34px rgb(127 255 0 / 0.17);
+}
+[data-ad-look="scanner"] [data-ad-picture="picked"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 2px;
+  background: var(--forest);
+  box-shadow: 0 0 14px var(--forest);
+  pointer-events: none;
+  animation: ad-lens 1.5s cubic-bezier(0.5, 0, 0.2, 1) both;
+}
+@keyframes ad-lens {
+  from { top: 0; opacity: 1; }
+  82% { opacity: 1; }
+  to { top: 100%; opacity: 0; }
+}
+
+/* ————————————————————————————————————————————————
+   Ad Researcher — the looks' layouts.
+
+   A look also arranges the research page, the way it arranges the studio's
+   stage: each layout here is the look's preview card, made of the page's own
+   panels. The panels are the same in every look. The page names them
+   (data-ad-area, inside data-ad-stage) and a look only says where each goes.
+
+     Light            three columns: the library and the ad picked from it,
+                      what stays live, the patterns worth testing
+     Control room     the ads as a tall feed down the left, the graph over
+                      the ad being read, the patterns in a third column
+     Creative stream  the wall beside a wide map, the picked ad in a band
+                      underneath, the patterns in a row
+     Under the lens   the ads in a strip across the top, one of them up close
+                      and big, the map underneath
+
+   A look keeps as much of that as the width has room for. Light is the page
+   as it always was until there's room for its three columns (80rem); the
+   others lose their columns below a laptop's width (64rem) and keep what a
+   single column can: the feed's bigger tiles, the map straight after the
+   wall, the big picture.
+
+   Where two panels stand side by side, the shorter card is stretched to the
+   taller one. The layouts are sized so the spare height falls to the card
+   with the graph in it, and the graph grows into it (creative-graph.tsx).
+   ———————————————————————————————————————————————— */
+
+/* —— Control room, Creative stream, Under the lens: at every width ——
+   These place the panels themselves, so the stage is a grid, and the archive
+   and the picked ad stop being a pair: each is placed by itself. */
+:is([data-ad-look="control"], [data-ad-look="flow"], [data-ad-look="scanner"]) [data-ad-stage] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem 1rem;
+}
+:is([data-ad-look="control"], [data-ad-look="flow"], [data-ad-look="scanner"]) [data-ad-stage] > * {
+  margin-block: 0;
+}
+:is([data-ad-look="control"], [data-ad-look="flow"], [data-ad-look="scanner"]) [data-ad-pair] {
+  display: contents;
+}
+:is([data-ad-look="control"], [data-ad-look="flow"], [data-ad-look="scanner"]) [data-ad-area="wall"] { grid-area: wall; }
+:is([data-ad-look="control"], [data-ad-look="flow"], [data-ad-look="scanner"]) [data-ad-area="ad"] { grid-area: ad; }
+:is([data-ad-look="control"], [data-ad-look="flow"], [data-ad-look="scanner"]) [data-ad-area="live"] { grid-area: live; }
+:is([data-ad-look="control"], [data-ad-look="flow"], [data-ad-look="scanner"]) [data-ad-area="patterns"] { grid-area: patterns; }
+:is([data-ad-look="control"], [data-ad-look="flow"], [data-ad-look="scanner"]) [data-ad-area="examples"] { grid-area: examples; }
+
+:is([data-ad-look="control"], [data-ad-look="scanner"]) [data-ad-stage] {
+  grid-template-areas: "wall" "ad" "live" "patterns" "examples";
+}
+/* Creative stream: the map comes straight after the wall the images leave. */
+[data-ad-look="flow"] [data-ad-stage] {
+  grid-template-areas: "wall" "live" "ad" "patterns" "examples";
+}
+/* Control room's archive is its feed: bigger pictures, four across until there's room to stand it on its side. */
+[data-ad-look="control"] [data-ad-tiles] {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+/* Under the lens: the picked ad's picture is the big one. */
+[data-ad-look="scanner"] [data-ad-area="ad"] [data-ad-picture] {
+  max-width: none;
+}
+@media (min-width: 40rem) {
+  [data-ad-look="scanner"] [data-ad-area="ad"] [data-ad-twoup] {
+    grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+/* —— A laptop's width and up —— */
+@media (min-width: 64rem) {
+  /* Control room: the feed down the left, three across and ten down; the graph over the ad being read. */
+  [data-ad-look="control"] [data-ad-stage] {
+    grid-template-columns: minmax(0, 23rem) minmax(0, 1fr);
+    grid-template-rows: 1fr auto auto auto;
+    grid-template-areas:
+      "wall     live"
+      "wall     ad"
+      "patterns patterns"
+      "examples examples";
+  }
+  [data-ad-look="control"] [data-ad-tiles] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* Creative stream: the wall, and beside it the map the images settle onto; the picked ad in a band underneath. */
+  [data-ad-look="flow"] [data-ad-stage] {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    grid-template-areas:
+      "wall     live"
+      "ad       ad"
+      "patterns patterns"
+      "examples examples";
+  }
+  [data-ad-look="flow"] [data-ad-tiles] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  /* The map has the card's whole width: the shares go underneath it, in two columns. */
+  [data-ad-look="flow"] [data-ad-shares] {
+    columns: 2;
+    column-gap: 2rem;
+  }
+  [data-ad-look="flow"] [data-ad-shares] > * {
+    break-inside: avoid;
+  }
+  [data-ad-look="flow"] [data-ad-shares] > :last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  /* In a band as wide as the page, the picked ad's labels fit in two rows. */
+  [data-ad-look="flow"] [data-ad-area="ad"] [data-ad-labels] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  /* Under the lens: the thirty ads in a strip, two rows of fifteen. */
+  [data-ad-look="scanner"] [data-ad-tiles] {
+    grid-template-columns: repeat(15, minmax(0, 1fr));
+  }
+
+  /* In a column of its own the graph has the card's width, and the shares go under it. */
+  :is([data-ad-look="control"], [data-ad-look="flow"]) [data-ad-area="live"] {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+  }
+  :is([data-ad-look="control"], [data-ad-look="flow"]) [data-ad-bars] {
+    border-left-width: 0;
+    padding-left: 0;
+    border-top: 1px solid var(--line);
+    padding-top: 0.75rem;
+  }
+}
+
+/* —— A desktop's width —— */
+@media (min-width: 80rem) {
+  /* Light: its three columns. The library with the ad picked from it, what stays live, the patterns. */
+  [data-ad-look="reference"] [data-ad-stage] {
+    display: grid;
+    gap: 1.25rem 1rem;
+    grid-template-columns: minmax(0, 3.6fr) minmax(0, 4.6fr) minmax(0, 3.8fr);
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas:
+      "wall     live     patterns"
+      "ad       live     patterns"
+      "examples examples patterns";
+  }
+  [data-ad-look="reference"] [data-ad-stage] > * {
+    margin-block: 0;
+  }
+  [data-ad-look="reference"] [data-ad-pair] {
+    display: contents;
+  }
+  [data-ad-look="reference"] [data-ad-area="wall"] { grid-area: wall; }
+  [data-ad-look="reference"] [data-ad-area="ad"] { grid-area: ad; }
+  [data-ad-look="reference"] [data-ad-area="live"] { grid-area: live; }
+  [data-ad-look="reference"] [data-ad-area="patterns"] { grid-area: patterns; }
+  [data-ad-look="reference"] [data-ad-area="examples"] { grid-area: examples; }
+  [data-ad-look="reference"] [data-ad-area="live"] {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+  }
+  [data-ad-look="reference"] [data-ad-bars] {
+    border-left-width: 0;
+    padding-left: 0;
+    border-top: 1px solid var(--line);
+    padding-top: 0.75rem;
+  }
+  /* Light's first column is the narrow one. The picked ad's picture is small, with its name and its words beside
+     it; its labels run across the column underneath. The panel's two halves dissolve so each piece can be placed. */
+  [data-ad-look="reference"] [data-ad-area="ad"] [data-ad-twoup] {
+    grid-template-columns: 7rem minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    gap: 0.75rem 0.875rem;
+  }
+  [data-ad-look="reference"] [data-ad-area="ad"] [data-ad-twoup] > :first-child {
+    grid-row: 1 / span 2;
+  }
+  [data-ad-look="reference"] [data-ad-area="ad"] [data-ad-twoup] > :last-child {
+    display: contents;
+  }
+  [data-ad-look="reference"] [data-ad-area="ad"] [data-ad-twoup] > :last-child > * {
+    grid-column: 1 / -1;
+    margin-block: 0;
+  }
+  [data-ad-look="reference"] [data-ad-area="ad"] [data-ad-twoup] > :last-child > :first-child {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  [data-ad-look="reference"] [data-ad-area="ad"] [data-ad-twoup] > :last-child > blockquote {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+  }
+
+  /* Control room: the patterns get the third column. */
+  [data-ad-look="control"] [data-ad-stage] {
+    grid-template-columns: minmax(0, 23rem) minmax(0, 1fr) minmax(0, 21.5rem);
+    grid-template-rows: 1fr auto auto;
+    grid-template-areas:
+      "wall     live     patterns"
+      "wall     ad       patterns"
+      "examples examples patterns";
+  }
+
+  /* In a column, the pattern cards stack. */
+  :is([data-ad-look="reference"], [data-ad-look="control"]) [data-ad-cards] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Creative stream: a wider wall, five across. */
+  [data-ad-look="flow"] [data-ad-stage] {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+  [data-ad-look="flow"] [data-ad-tiles] {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* ————————————————————————————————————————————————
+   Ad Researcher — the page in motion.
+
+   The research page moves the way the recording studio's stage does, with
+   what a batch really did (live-stage.tsx). A finished batch is played in as
+   it's opened; a job is followed as it works. The page's conductor only marks
+   the page's own elements, and how a mark looks is written here:
+
+     data-ad-play on the page      "in" while a batch is played in, "live"
+                                   while a job is followed; absent at rest
+     data-play on an archive tile  "unread" until the playing reaches it,
+                                   "reading" as it does, then "read"
+     data-ad-tile                  what the tile is: "analysed", "waiting",
+                                   "failed", or "reading" (the job has it)
+     data-wait on a step           done, but its tick is still to be drawn
+     data-play on a map's mark     "waiting" until the first ad that uses the
+                                   creative is read, "flying" while it's on its
+                                   way from there, then "landed"
+     --ad-played on the strip      how far the line has got, while played in
+     --ad-grown on a pattern's bar how long the bar is, while its figures come in
+     data-play on a card           "waiting" until its turn, "writing" while
+                                   its headline is typed, then "written"
+     --ad-written on a card        how much of its headline is written
+     data-writing on a line        it's being typed: the caret is at its end
+     data-ad-lens on the picked    the lens has taken the creative being read,
+       ad's panel                  and its labels are being written
+     data-play on a label there    "writing" while its value is typed, then
+                                   "written"; none while it's still to come
+     --ad-sure on a label          how far its sureness has filled in
+     --ad-beam on the lens's line  how far down the creative it has read
+     --ad-seen on a noticed place  how much of that box shows
+     data-ad-armed on the page     drawn by the server for a batch about to
+                                   be played in, until the browser wakes
+
+   At rest none of the marks is there, and the page is as it's drawn. The
+   timings are the stage's (motion.ts: DEAL, CLOSE, ROLL, WRITING, LENS); so
+   is each look's way of showing where the reading has got to. With "reduce
+   motion" asked for nothing is played, and the rule further up stills what's
+   left.
+
+   The lime is written out where it needs to be see-through (127 255 0), as
+   in the looks above: a mix of the token would need color-mix().
+   ———————————————————————————————————————————————— */
+
+/* —— the strip: the studio's header, as a part of the page —— */
+.ad-strip {
+  display: grid;
+  gap: 0.625rem;
+}
+/* The square breathes while a run is on, and holds once it's over. */
+@keyframes ad-breathe {
+  50% { opacity: 0.55; }
+}
+[data-ad-strip][data-working] .ad-pulse,
+[data-ad-play="in"] .ad-pulse {
+  animation: ad-breathe 1.85s ease-in-out infinite;
+}
+
+/* The rule under it is the run's own progress, with a light at its head while the run is on. */
+.ad-track {
+  position: relative;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--line);
+}
+.ad-track > [data-ad-line] {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--forest);
+  transform-origin: left center;
+  transform: scaleX(var(--ad-played, var(--ad-at, 1)));
+  transition: transform 0.6s cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+.ad-track > [data-ad-glow] {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--ad-played, var(--ad-at, 1)) * 100%);
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  border-radius: 999px;
+  background: var(--forest);
+  box-shadow: 0 0 0 1px var(--line-strong), 0 0 16px 5px rgb(127 255 0 / 0.5);
+  opacity: 0;
+  transition: left 0.6s cubic-bezier(0.215, 0.61, 0.355, 1), opacity 0.3s;
+}
+[data-ad-strip][data-working] [data-ad-glow],
+[data-ad-play="in"] [data-ad-glow] {
+  opacity: 1;
+}
+/* Played in, the line is moved frame by frame: nothing eases it. */
+[data-ad-play="in"] .ad-track > i {
+  transition: none;
+}
+/* How far a collection has got can't be said: the line looks for its end. */
+@keyframes ad-seek {
+  from { left: 0; }
+  to { left: 74%; }
+}
+.ad-track[data-unknown] > [data-ad-line] {
+  right: auto;
+  width: 26%;
+  transform: none;
+  animation: ad-seek 1.5s cubic-bezier(0.65, 0, 0.35, 1) infinite alternate;
+}
+.ad-track[data-unknown] > [data-ad-glow] {
+  opacity: 0;
+}
+
+/* The steps: one that's done is ticked, the tick drawn as it is on the stage; one under way has a ring that breathes. */
+[data-ad-step] {
+  transition: opacity 0.3s;
+}
+[data-ad-step]:not([data-done], [data-active]) {
+  opacity: 0.5;
+}
+.ad-tick {
+  display: inline-grid;
+  place-items: center;
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 999px;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 0.2s, transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.ad-tick svg {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+.ad-tick path {
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.45s cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+[data-ad-step][data-done]:not([data-wait]) .ad-tick {
+  opacity: 1;
+  transform: none;
+}
+[data-ad-step][data-done]:not([data-wait]) .ad-tick path {
+  stroke-dashoffset: 0;
+}
+[data-ad-step][data-active]:not([data-done]) .ad-tick {
+  opacity: 1;
+  transform: none;
+  background-color: transparent;
+  box-shadow: inset 0 0 0 2px var(--gold);
+  animation: ad-breathe 1.2s ease-in-out infinite;
+}
+
+/* —— the counters: a digit to a cell, each rolling into its next —— */
+.ad-roll {
+  display: inline-flex;
+  clip-path: inset(0);
+}
+.ad-cell {
+  position: relative;
+  display: inline-block;
+  /* A cell may hold a space ("18 of 119"), which a box of its own would otherwise close up. */
+  white-space: pre;
+}
+/* The figure a cell held, just above it for as long as the two take to come up. */
+.ad-cell[data-was]::before {
+  content: attr(data-was);
+  position: absolute;
+  inset-inline: 0;
+  bottom: 100%;
+  text-align: center;
+}
+/* While the conductor is writing a figure, the one the page drew steps out of sight. It can still be read out. */
+:not([data-ad-count]) > [data-ad-roll]:not(:empty) + [data-ad-rest] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* A counter keeps the room of its final figure from the start, so what's beside it (and the rows it is in) never
+   moves while it counts: the digits turn over the figure the page drew, and that one is out of sight (not out of
+   the page, so it still holds the room) until the counting is over. Digits are all one width. */
+[data-ad-count] {
+  position: relative;
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+  white-space: pre;
+}
+/* The digits are laid over the figure's room, from the side the figure is read from. */
+[data-ad-count] > [data-ad-roll] {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+[data-ad-end] [data-ad-count] > [data-ad-roll] {
+  left: auto;
+  right: 0;
+}
+[data-ad-count] > [data-ad-roll]:not(:empty) + [data-ad-rest] {
+  opacity: 0;
+}
+
+/* While the page plays, the panel for the ad up close keeps the room its copy can take (it clamps at five lines), so
+   the page below it doesn't move as the ad changes. */
+[data-ad-play] [data-ad-area="ad"] blockquote {
+  min-height: calc(5 * 1.375em);
+}
+/* Held: every animation stops where it is, and goes on from there. */
+[data-ad-paused] *,
+[data-ad-paused] *::before,
+[data-ad-paused] *::after {
+  animation-play-state: paused;
+}
+
+/* —— the archive: dealt as a run opens, each tile read and lit in its turn —— */
+@keyframes ad-deal {
+  from { opacity: 0; transform: scale(0.86); }
+}
+[data-ad-play] [data-ad-tile] {
+  animation: ad-deal calc(0.5s / var(--ad-speed, 1)) cubic-bezier(0.215, 0.61, 0.355, 1) backwards;
+  animation-delay: calc(var(--deal, 0) * 1s / var(--ad-speed, 1));
+  transition-duration: calc(0.3s / var(--ad-speed, 1));
+}
+/* Not read yet: as an ad that's still waiting looks, since at this point in the run it was. */
+[data-ad-play] [data-ad-tile]:is([data-play="unread"], [data-play="reading"]) {
+  border-color: transparent;
+  opacity: 0.3;
+  filter: grayscale(1);
+}
+[data-ad-tick] {
+  transition: opacity 0.2s, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+[data-ad-play] [data-ad-tile]:is([data-play="unread"], [data-play="reading"]) [data-ad-tick] {
+  opacity: 0;
+  transform: scale(0.4);
+}
+/* The moment it's read: its edge flashes. */
+@keyframes ad-read {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+[data-ad-play] [data-ad-tile][data-play="read"]::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border: 2px solid var(--forest);
+  border-radius: 7px;
+  box-shadow: 0 0 14px rgb(127 255 0 / 0.55);
+  pointer-events: none;
+  animation: ad-read calc(0.6s / var(--ad-speed, 1)) ease-out both;
+}
+/* An ad the job has in hand right now. */
+@keyframes ad-in-hand {
+  from { border-color: transparent; opacity: 0.45; }
+  to { border-color: var(--forest); opacity: 0.95; }
+}
+[data-ad-tile="reading"] {
+  border-color: var(--forest);
+  opacity: 0.8;
+  filter: none;
+}
+[data-ad-play] [data-ad-tile="reading"] {
+  animation:
+    ad-deal 0.5s cubic-bezier(0.215, 0.61, 0.355, 1) backwards,
+    ad-in-hand 0.9s ease-in-out infinite alternate;
+  animation-delay: calc(var(--deal, 0) * 1s), calc(var(--deal, 0) * 1s + 0.5s);
+}
+
+/* What an ad was labelled, set on its tile as it's read. The looks with a feed show it, where a tile has the room. */
+[data-ad-chip] {
+  display: none;
+}
+@media (min-width: 64rem) {
+  :is([data-ad-look="control"], [data-ad-look="flow"]) [data-ad-chip] {
+    display: block;
+    transition: opacity 0.3s, transform 0.3s cubic-bezier(0.215, 0.61, 0.355, 1);
+  }
+}
+[data-ad-play] [data-ad-tile]:is([data-play="unread"], [data-play="reading"]) [data-ad-chip] {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+/* —— where the reading has got to, as each look's stage shows it —— */
+[data-ad-band] {
+  display: none;
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+}
+[data-ad-play]:not([data-ad-look="scanner"]) [data-ad-band][data-on] {
+  display: block;
+}
+/* Control room, Creative stream: the reading line across the feed, and its light on what's about to be read. */
+:is([data-ad-look="control"], [data-ad-look="flow"]) [data-ad-band] {
+  inset-inline: -0.25rem;
+  top: 0;
+  height: min(5.5rem, var(--ad-room-y, 5.5rem));
+  transform: translateY(var(--ad-y, 0px));
+  border-top: 1.5px solid rgb(127 255 0 / 0.85);
+  background: linear-gradient(to bottom, rgb(127 255 0 / 0.16), rgb(127 255 0 / 0));
+}
+/* Creative stream: where the pictures leave the wall, at the end of the reading line. */
+[data-ad-look="flow"] [data-ad-band]::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  right: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--forest);
+  box-shadow: 0 0 22px 8px rgb(127 255 0 / 0.35);
+  animation: ad-breathe 1.25s ease-in-out infinite;
+}
+/* Light: the edge, crossing the row that's being read, with its wash on what it's about to reach and its name
+   beside it. Neither goes past the archive's own edge. */
+[data-ad-look="reference"] [data-ad-band] {
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: var(--ad-row-h, 0px);
+  transform: translate(var(--ad-x, 0px), var(--ad-row-y, 0px));
+  background: var(--forest);
+}
+[data-ad-look="reference"] [data-ad-band]::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: 100%;
+  width: clamp(0px, var(--ad-room-x, 2.75rem) - 3px, 2.75rem);
+  background: linear-gradient(to right, rgb(127 255 0 / 0.26), rgb(127 255 0 / 0));
+}
+[data-ad-look="reference"] [data-ad-band]::before {
+  content: "READING";
+  position: absolute;
+  z-index: 1;
+  top: 0.2rem;
+  left: calc(100% + 0.2rem);
+  box-sizing: border-box;
+  max-width: max(0px, var(--ad-room-x, 6rem) - 0.5rem);
+  overflow: hidden;
+  padding: 0.1rem 0.25rem;
+  border-radius: 3px;
+  background: var(--forest);
+  color: var(--portal-ink);
+  font: 600 0.5rem/1.2 var(--font-mono-face), "SFMono-Regular", Menlo, monospace;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+/* …and the tile it scores lifts for a moment. */
+@keyframes ad-pop {
+  50% { scale: 1.07; }
+}
+[data-ad-look="reference"][data-ad-play] [data-ad-tile][data-play="read"] {
+  z-index: 1;
+  animation:
+    ad-deal 0.5s cubic-bezier(0.215, 0.61, 0.355, 1) backwards,
+    ad-pop 0.34s ease-out;
+  animation-delay: calc(var(--deal, 0) * 1s), 0s;
+}
+[data-ad-look="reference"][data-ad-play] [data-ad-tile][data-play="read"]::after {
+  border-width: 3px;
+  box-shadow: none;
+}
+/* Under the lens: no line across the strip. The frame the lens has taken is the one that's lit. */
+[data-ad-look="scanner"][data-ad-play] [data-ad-tile][data-play="reading"] {
+  border-color: var(--forest);
+  box-shadow: 0 0 16px rgb(127 255 0 / 0.4);
+  opacity: 1;
+  filter: none;
+}
+
+/* —— the map: a creative comes onto it as the first ad that uses it is read ——
+   Its mark waits out of sight, the creative is flown to it from where the
+   reading is, and the mark lands. What flies, and where it leaves from, is as
+   on each look's stage, and the page's conductor reads it from the two
+   properties here: a spark from the end of the reading line (Control room),
+   the creative's own picture (Creative stream; and from the foot of the lens,
+   Under the lens), a spark from the edge (Light). */
+[data-ad-look] {
+  --ad-flight: spark;
+  --ad-flight-from: line;
+}
+[data-ad-look="reference"] {
+  --ad-flight: light;
+  --ad-flight-from: edge;
+}
+[data-ad-look="flow"] {
+  --ad-flight: picture;
+}
+[data-ad-look="scanner"] {
+  --ad-flight: picture;
+  --ad-flight-from: lens;
+}
+[data-ad-play] [data-ad-mark]:is([data-play="waiting"], [data-play="flying"]) {
+  visibility: hidden;
+}
+/* It lands: up from nothing and a little past its size, as a point does on the stage. */
+@keyframes ad-land {
+  from { scale: 0; }
+}
+[data-ad-play] [data-ad-mark][data-play="landed"] {
+  animation: ad-land calc(0.45s / var(--ad-speed, 1)) cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+}
+/* A picture rests where it lands at the size it flew at, then settles into its mark. */
+@keyframes ad-settle {
+  from { scale: 1.4; }
+}
+:is([data-ad-look="flow"], [data-ad-look="scanner"])[data-ad-play] [data-ad-mark][data-play="landed"] {
+  z-index: 1;
+  animation: ad-settle calc(0.9s / var(--ad-speed, 1)) cubic-bezier(0.65, 0, 0.35, 1) backwards;
+}
+/* What's in the air (the trail, the creative, the ring where it lands) is drawn over the window, and takes no clicks. */
+.ad-flights {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+}
+.ad-flights[data-on] {
+  display: block;
+}
+
+/* —— the patterns: a row's bar is as long as its share, and grows as its figures come in —— */
+.ad-bar {
+  position: relative;
+  width: calc(var(--ad-grown, var(--ad-share, 0)) * 100%);
+}
+[data-ad-play] .ad-bar {
+  transition: width 0.3s cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+/* …with a light at its head while they do. */
+[data-ad-play] [data-ad-bar]::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -3px;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-radius: 999px;
+  background: var(--forest);
+  box-shadow: 0 0 0 1px var(--line-strong), 0 0 10px 3px rgb(127 255 0 / 0.5);
+}
+
+/* —— a line being written: a card's headline, a label's value ——
+   What's written so far is in the conductor's span, and the line the page
+   drew steps aside, as a counter's figure does. A line that may run over
+   several keeps the room the whole of it needs and is written over that, so
+   nothing under it moves. The caret is the stage's: on and off 3.2 times a
+   second, lime on the dark stages and ink on the light one. Each look also
+   says at which pace its stage writes (motion.ts, WRITING), and the page's
+   conductor reads that from --ad-writing. */
+[data-ad-look] {
+  --ad-writing: stage;
+  --ad-caret: var(--forest);
+}
+[data-ad-look="reference"] {
+  --ad-writing: light;
+  --ad-caret: var(--ink);
+}
+[data-ad-typed="block"] {
+  display: block;
+  position: relative;
+}
+[data-ad-typed="block"] > [data-ad-roll] {
+  position: absolute;
+  inset: 0;
+  /* It lies over the line the page drew, and mustn't come between that and the reader: the line is still theirs to select. */
+  pointer-events: none;
+}
+[data-ad-typed="block"] > [data-ad-roll]:not(:empty) + [data-ad-rest] {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip-path: none;
+  white-space: inherit;
+  opacity: 0;
+}
+@keyframes ad-caret {
+  50% { opacity: 0; }
+}
+[data-ad-typed][data-writing] > [data-ad-roll]::after {
+  content: "";
+  display: inline-block;
+  width: max(2px, 0.09em);
+  height: 0.95em;
+  margin-left: 3px;
+  vertical-align: -0.14em;
+  background: var(--ad-caret);
+  animation: ad-caret 0.625s steps(1) infinite;
+}
+
+/* —— the cards: a pattern found, a brief, each written in its turn ——
+   A card waits out of sight, rises into place, and its headline is typed.
+   On the dark stages the line across its top is drawn as it's written, and
+   the rest of the card follows once it is; on the light one the card
+   arrives whole and only its line is written. Then its scores fill, each a
+   moment after the one before. */
+[data-ad-play] [data-ad-card] {
+  transition:
+    opacity 0.45s cubic-bezier(0.215, 0.61, 0.355, 1),
+    transform 0.45s cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+[data-ad-look="reference"][data-ad-play] [data-ad-card] {
+  transition-duration: 0.4s;
+}
+[data-ad-play] [data-ad-card][data-play="waiting"] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: none;
+}
+[data-ad-look="reference"][data-ad-play] [data-ad-card][data-play="waiting"] {
+  transform: translateY(22px);
+}
+:is([data-ad-look="control"], [data-ad-look="flow"], [data-ad-look="scanner"])[data-ad-play] [data-ad-card]::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 18px;
+  width: calc((100% - 36px) * var(--ad-written, 0));
+  height: 2px;
+  border-radius: 1px;
+  background: var(--forest);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+:is([data-ad-look="control"], [data-ad-look="flow"], [data-ad-look="scanner"])[data-ad-play] [data-ad-card][data-play="writing"]::before {
+  opacity: 0.95;
+}
+:is([data-ad-look="control"], [data-ad-look="flow"], [data-ad-look="scanner"])[data-ad-play] [data-ad-card][data-play="written"]::before {
+  opacity: 0.4;
+}
+:is([data-ad-look="control"], [data-ad-look="flow"], [data-ad-look="scanner"])[data-ad-play] [data-ad-card] > [data-ad-headline] ~ * {
+  transition: opacity 0.4s;
+}
+:is([data-ad-look="control"], [data-ad-look="flow"], [data-ad-look="scanner"])[data-ad-play] [data-ad-card]:is([data-play="waiting"], [data-play="writing"]) > [data-ad-headline] ~ * {
+  opacity: 0;
+  transition: none;
+}
+@keyframes ad-fill {
+  from { width: 0; }
+}
+[data-ad-play] [data-ad-card][data-play="written"] [data-ad-score] {
+  animation: ad-fill 0.5s cubic-bezier(0.215, 0.61, 0.355, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 0.12s);
+}
+[data-ad-look="reference"][data-ad-play] [data-ad-card]:is([data-play="writing"], [data-play="written"]) [data-ad-score] {
+  animation: ad-fill 0.6s cubic-bezier(0.215, 0.61, 0.355, 1) backwards;
+  animation-delay: calc(0.3s + var(--i, 0) * 0.12s);
+}
+
+/* —— under the lens: the creative the reading has taken, up close ——
+   Where a look has a lens (--ad-lens), the page's conductor has the panel
+   beside the archive show the creative being read, and marks the panel
+   while it does. Its labels are written one after another, as the stage
+   writes its seven decisions: the value letter by letter, then how sure,
+   with a blank the length of a word where one is still to come. The lens's
+   corners close on the creative, and the line reads down it once, a moment
+   in and slowly (motion.ts, LENS). As it passes, the stage's three boxes
+   come up on the creative (motion.ts, NOTICED): HOOK, SUBJECT, CTA, each
+   with four corners closing in and its name. They are decoration, drawn
+   where the stage draws them on every creative. The labels don't say where
+   in a picture anything is, and neither do these. */
+[data-ad-look="scanner"] {
+  --ad-lens: on;
+}
+/* How sure Jev is of a label, as a bar: as long as that, and filled in by the lens while it writes. */
+.ad-sure {
+  transform: scaleX(var(--ad-share, 0));
+}
+[data-ad-lens] .ad-sure {
+  transform: scaleX(calc(var(--ad-share, 0) * var(--ad-sure, 0)));
+  transition: none;
+}
+[data-ad-lens] [data-ad-pct] {
+  opacity: var(--ad-sure, 0);
+}
+[data-ad-lens] [data-ad-label] > :first-child {
+  transition: opacity 0.2s;
+}
+[data-ad-lens] [data-ad-label]:not([data-play]) > :first-child {
+  opacity: 0.5;
+}
+[data-ad-lens] [data-ad-label]:not([data-play]) [data-ad-typed] {
+  visibility: hidden;
+}
+[data-ad-lens] [data-ad-label]:not([data-play]) [data-ad-value]::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: var(--ad-blank, 4rem);
+  height: 6px;
+  margin-top: -3px;
+  border-radius: 3px;
+  background: var(--paper-sunken);
+}
+/* How many of them are written, beside the panel's title: it lights when they all are. */
+[data-ad-decided][data-done] {
+  color: var(--gold);
+}
+/* The lens's own corners, at the creative's corners: clear of the boxes, as the stage's are. */
+@keyframes ad-lock {
+  from { inset: -3px; opacity: 0; }
+}
+[data-ad-lens] [data-ad-picture]::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--forest), var(--forest)) top left / 14px 2px no-repeat,
+    linear-gradient(var(--forest), var(--forest)) top left / 2px 14px no-repeat,
+    linear-gradient(var(--forest), var(--forest)) top right / 14px 2px no-repeat,
+    linear-gradient(var(--forest), var(--forest)) top right / 2px 14px no-repeat,
+    linear-gradient(var(--forest), var(--forest)) bottom left / 14px 2px no-repeat,
+    linear-gradient(var(--forest), var(--forest)) bottom left / 2px 14px no-repeat,
+    linear-gradient(var(--forest), var(--forest)) bottom right / 14px 2px no-repeat,
+    linear-gradient(var(--forest), var(--forest)) bottom right / 2px 14px no-repeat;
+  animation: ad-lock 0.46s cubic-bezier(0.215, 0.61, 0.355, 1) backwards;
+}
+/* The look's own line (it reads down an ad once whenever one is picked) stands aside while the lens is on: the lens
+   has a line of its own, which the conductor moves as the stage's moves, with its wash on what it has just passed. */
+[data-ad-lens] [data-ad-picture="picked"]::after {
+  visibility: hidden;
+}
+[data-ad-beam] {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(var(--ad-beam, 0) * 100% - 71px);
+  height: 72px;
+  background: linear-gradient(to bottom, rgb(127 255 0 / 0), rgb(127 255 0 / 0.22) 70px, var(--forest) 70px);
+  opacity: var(--ad-beaming, 0);
+  pointer-events: none;
+}
+/* A place the lens "notices": where the stage puts it, as shares of the picture, nudged a little from one creative
+   to the next. Its four corners close in from eight pixels out as it comes up, and its name sits on its corner. */
+[data-ad-noticed] {
+  position: absolute;
+  left: calc((var(--x) + var(--ad-nudge, 0)) * 100%);
+  top: calc(var(--y) * 100%);
+  width: calc(var(--w) * 100%);
+  height: calc(var(--h) * 100%);
+  opacity: var(--ad-seen, 0);
+  pointer-events: none;
+  /* Not there at all unless the lens is on: its name isn't to be found on the page, or copied off it. */
+  visibility: hidden;
+  user-select: none;
+}
+[data-ad-lens] [data-ad-noticed] {
+  visibility: visible;
+}
+[data-ad-noticed]::before {
+  content: "";
+  position: absolute;
+  inset: calc((1 - var(--ad-seen, 0)) * -8px - 0.75px);
+  background:
+    linear-gradient(var(--forest), var(--forest)) top left / 11px 1.5px no-repeat,
+    linear-gradient(var(--forest), var(--forest)) top left / 1.5px 11px no-repeat,
+    linear-gradient(var(--forest), var(--forest)) top right / 11px 1.5px no-repeat,
+    linear-gradient(var(--forest), var(--forest)) top right / 1.5px 11px no-repeat,
+    linear-gradient(var(--forest), var(--forest)) bottom left / 11px 1.5px no-repeat,
+    linear-gradient(var(--forest), var(--forest)) bottom left / 1.5px 11px no-repeat,
+    linear-gradient(var(--forest), var(--forest)) bottom right / 11px 1.5px no-repeat,
+    linear-gradient(var(--forest), var(--forest)) bottom right / 1.5px 11px no-repeat;
+}
+[data-ad-noticed] > b {
+  position: absolute;
+  top: -9px;
+  left: 0;
+  height: 17px;
+  padding: 0 6px;
+  border-radius: 4px;
+  font: 600 9px/17px var(--font-mono-face), "SFMono-Regular", Menlo, monospace;
+  white-space: nowrap;
+}
+
+/* —— a batch about to be played in, as the server draws it ——
+   What will be played is held back until the browser wakes and the conductor
+   takes over, so the finished page doesn't show first and then start again.
+   If it never wakes, everything is let through after five seconds. Where less
+   motion is asked for nothing will be played, so nothing is held back: the
+   server can't know that, and this is where it's seen to. */
+@keyframes ad-armed {
+  from { opacity: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-ad-armed] :is([data-ad-tile], [data-ad-count], [data-ad-bar], [data-ad-clock], [data-ad-track] > i, .ad-tick, [data-ad-card]) {
+    animation: ad-armed 0.4s 5s backwards;
+  }
+  /* Under the lens the picked ad waits as well: the lens is about to take the first creative it reads. */
+  [data-ad-armed][data-ad-look="scanner"] [data-ad-twoup] {
+    animation: ad-armed 0.4s 5s backwards;
+  }
+}
+
+/* ————————————————————————————————————————————————
+   Ad Researcher — Variations' replay of the run.
+
+   The thumbnail wall's reading line, going down the wall while the replay
+   plays (replay-run.tsx). It stops, and goes, when the replay is paused. */
+@keyframes ad-replay-scan {
+  from { top: 0; }
+  to { top: calc(100% - 2px); }
+}

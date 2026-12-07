@@ -1,0 +1,57 @@
+[
+ {
+  "id": "6698e3fb-3e5b-48d9-8c1b-a2fda1a8775b",
+  "workspace_id": "local",
+  "name": "Northwind Coaching (demo brand)",
+  "source": "import",
+  "status": "complete",
+  "job": null,
+  "apify_input": null,
+  "apify_budget_usd": null,
+  "apify_run_id": null,
+  "apify_dataset_id": null,
+  "apify_status": null,
+  "apify_launch_pending": false,
+  "apify_waiting_since": null,
+  "apify_imported": 0,
+  "apify_cost_usd": null,
+  "brand": {
+   "name": "Northwind Coaching (demo brand)",
+   "audience": "Solo coaches and small service businesses (fictional)",
+   "facts": "",
+   "offer": "Growth Sprint, an 8-week program (fictional)"
+  },
+  "brief_cursor": 3,
+  "jev_cost_usd": 0,
+  "unknown_cost_requests": 0,
+  "error": null,
+  "log": [
+   {
+    "time": "2026-12-01T08:59:00.000Z",
+    "message": "Demo data: a fictional brand, with 36 made-up ads, made for the demo. Nothing was collected."
+   },
+   {
+    "time": "2026-12-01T08:59:10.000Z",
+    "message": "Processing imported evidence."
+   },
+   {
+    "time": "2026-12-01T08:59:40.000Z",
+    "message": "Analysis finished."
+   },
+   {
+    "time": "2026-12-01T08:59:50.000Z",
+    "message": "Writing briefs."
+   },
+   {
+    "time": "2026-12-01T09:00:00.000Z",
+    "message": "Wrote 3 briefs."
+   }
+  ],
+  "lease_owner": null,
+  "lease_until": null,
+  "steps": 0,
+  "created_by": null,
+  "created_at": "2026-12-01T09:00:00.000Z",
+  "updated_at": "2026-12-01T09:00:00.000Z"
+ }
+]
