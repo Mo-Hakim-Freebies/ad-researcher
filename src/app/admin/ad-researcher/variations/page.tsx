@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { createClient } from "@/lib/local-db";
+import { builtInKind, createClient } from "@/lib/local-db";
 import { tenseOf } from "@/lib/ad-researcher/core";
 import { batchDay, creatorOf, pagePictures } from "@/lib/ad-researcher/pages";
 import { RUN_COLUMNS, loadRunAds, toLabAd, toLabBrief } from "@/lib/ad-researcher/store";
@@ -46,7 +46,11 @@ export default async function VariationsPage({
 
   // Nothing picked, or a batch that's gone: the newest one whose collection didn't fail, at its own address.
   if (!run) {
-    const landing = batches.find((b) => b.status !== "collection_error") ?? batches[0];
+    // As on the research page: the built-in examples of real ads are a click away, not where it opens.
+    const landing =
+      batches.find((b) => b.status !== "collection_error" && builtInKind(b.id) !== "example") ??
+      batches.find((b) => b.status !== "collection_error") ??
+      batches[0];
     if (landing && landing.id !== params.run) {
       const to = new URLSearchParams({ run: landing.id });
       for (const key of ["variant", "format", "duration", "speed", "scan", "seconds", "clean"] as const) {

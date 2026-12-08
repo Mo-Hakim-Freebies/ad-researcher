@@ -23,7 +23,7 @@ You need Node.js 20.9 or newer.
 | `npm run setup` | Creates your `.env` from `.env.example`, and the `data/` folder |
 | `npm run doctor` | Checks this computer can run the app: Node, the packages, `data/`, the port, which keys are set (never their values) and whether each service answers (`--offline` skips that) |
 | `npm start` | Builds the app once, then serves it at http://127.0.0.1:3777 (set `PORT` to use another port) |
-| `npm run demo` | Starts the app with the demo batch always shown (see *The demo batch*) |
+| `npm run demo` | Starts the app with the demo batch (and the built-in example) always shown (see *The demo batch*) |
 | `npm run demo:generate` | Makes the demo batch again: its fictional ads, generated pictures and made-up labels |
 | `npm test` | Runs the test suite |
 | `npm run typecheck` | Checks the TypeScript |
@@ -116,7 +116,8 @@ batch; the open one has the lime ring.
 **No sample data, with one exception.** Everything on the page is a batch's
 own: its ads, their labels, the figures and the briefs. Nothing is made up for
 a batch of yours. The one exception is the built-in demo batch, below, which is
-marked as a demo everywhere it shows.
+marked as a demo everywhere it shows. (The built-in example of Alex Hormozi's
+public Meta ads, below it, is real collected data, marked as an example.)
 
 ### The demo batch
 
@@ -133,6 +134,26 @@ see every panel working before you spend anything.
 - **It steps aside by itself** once you collect or upload a batch of your own.
 - It lives in the `demo/` folder, apart from your `data/`. `npm run
   demo:generate` makes it again.
+
+### The built-in examples
+
+The app ships with **two built-in examples**, switchable in the row of
+creators like any two batches (`/admin/ad-researcher?run=<id>`):
+
+- **Northwind Coaching (demo brand)**: the demo batch above. Fictional, 36
+  made-up ads. The app opens on it.
+- **Example: Alex Hormozi, public Meta ads**: 250 real ads (171 video, 79
+  image) that were running on 8 Dec 2026, collected from his public Meta Ad
+  Library page and labelled by Jev on the seven dimensions (1,750 labels), with
+  the frames Jev saw (resized to 480 px). Every number, label, date, copy and
+  transcript is as collected; no briefs were written for it. Its page says
+  it's an example only, not an endorsement or affiliation.
+
+The example behaves like the demo: it's shown while you have no batches of
+your own (always under `npm run demo`), it can't be changed, and it steps
+aside by itself once you have a batch of your own. It lives in
+`examples/hormozi/`, in the same `db/` + `storage/` shape as `demo/`, so `npm
+run demo:generate` (which rewrites `demo/`) never touches it.
 
 ### Collecting
 
@@ -1027,7 +1048,7 @@ Frames reach the page through `/api/ad-researcher/frame/{ad}/{n}`.
 of `ad_researcher_runs`; the page calls it a batch.
 
 The demo batch is kept apart, in `demo/`, in the same shape, and is only ever
-read.
+read. So is the built-in example, in `examples/hormozi/`.
 
 To back everything up, copy the `data/` folder. To start afresh, stop the app
 and move `data/` out of the way; `npm run setup` makes a new one.
@@ -1047,6 +1068,7 @@ and move `data/` out of the way; `npm run setup` makes a new one.
   - Calls whose usage couldn't be read are counted separately as *unknown usage*.
 - **The brief writer:** not in the page's estimate. Claude Opus 5.5 costs $4 / $20 per million input / output tokens, a few cents a brief; its usage is in the Claude Console.
 - **The demo batch:** free. Nothing in it was billed, and it can't be analysed.
+- **The built-in example:** free to look at: it was collected and labelled once, before it shipped, and it can't be analysed again.
 - **Size limits:**
   - a batch holds up to 10,000 ads;
   - uploads: 50 files at a time, 60 MB each;
@@ -1061,7 +1083,7 @@ the port, which keys are set and whether each service answers. Messages the app 
 terminal it was started from.
 
 - **"Add X to your .env file, then restart (Ctrl+C, then npm start)."**: the key named isn't set. Add it to `.env`, stop the app with Ctrl+C and start it again with `npm start`.
-- **"This is the demo batch… it can't be changed."**: you pressed something that would change the demo batch. Collect or upload a batch of your own; the demo steps aside by itself.
+- **"This is a built-in example batch, so it can't be changed."**: you pressed something that would change the demo batch or the built-in example. Collect or upload a batch of your own; they step aside by themselves.
 - **A batch's page says "This page couldn't load"**: the app couldn't read the batch. The terminal has the reason, after "Couldn't load the run's ads:".
 - **"Apify may have started it without the reply reaching us…"**: find the run in Apify Console → Runs, then open **Already have a collection in Apify?**, paste its ID and press **Load it**.
 - **"Interrupted while being analysed…"**: a step died mid-ad (for example, the app was closed). Press **Try again** (or **Analyse**) if you're happy to pay for it again.

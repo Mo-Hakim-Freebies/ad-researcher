@@ -52,6 +52,10 @@ STEP 3. Install and open the demo
   4 short bullets: the creators row and ad wall, the graph and the findings, an ad's detail
   with its 7 Jev labels, and the replay (Space pauses, R plays it again, the speed control
   changes the speed).
+- Also tell me the row of creators has a second built-in example, "Example: Alex Hormozi,
+  public Meta ads": 250 real public ads that were running on 8 Dec 2026, labelled by Jev.
+  One click on it in the row switches to it. It's an example only, not an endorsement or
+  affiliation.
 
 STEP 4. Add my keys (I paste them, not you)
 - Open the .env file in the ad-researcher folder in a plain text editor for me
@@ -75,7 +79,7 @@ STEP 5. Run a first small batch
   Apify credit.
 - When the collection finishes, click "Analyse". Jev's labels cost a fraction of a cent per ad.
 - When it's done, show me the wall, the graph and the findings. Remind me the demo batch
-  steps aside now that I have a batch of my own.
+  and the built-in example step aside now that I have a batch of my own.
 
 STEP 6. Help me use the findings
 - Read the batch with me and give me, in plain words: the format, hook and offer that stay

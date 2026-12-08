@@ -1,7 +1,7 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { createClient, isDemoRun } from "@/lib/local-db";
+import { builtInKind, createClient } from "@/lib/local-db";
 import { labConfig } from "@/lib/ad-researcher/env";
 import {
   RUN_COLUMNS,
@@ -78,8 +78,12 @@ export default async function AdResearcherPage({ searchParams }: { searchParams:
 
   // Nothing picked, or a batch that's gone: the newest one, by name in the address. A collection that failed or came
   // back empty isn't where the page should keep opening, so the newest batch without that is preferred; the failed
-  // one stays in the row, a click away.
-  const landing = batches.find((b) => b.status !== "collection_error") ?? batches[0];
+  // one stays in the row, a click away. The built-in examples of real ads aren't landed on either: the app opens on the
+  // demo brand, with the examples beside it in the row.
+  const landing =
+    batches.find((b) => b.status !== "collection_error" && builtInKind(b.id) !== "example") ??
+    batches.find((b) => b.status !== "collection_error") ??
+    batches[0];
   if (!selected && landing && landing.id !== params.run) {
     const to = new URLSearchParams({ run: landing.id });
     if (params.mode === "import" || params.mode === "collect") to.set("mode", params.mode);
@@ -122,7 +126,8 @@ export default async function AdResearcherPage({ searchParams }: { searchParams:
       initialPanel={params.mode === "import" || params.mode === "collect" ? params.mode : null}
       initialClean={params.clean === "1"}
       now={answeredAt()}
-      demo={selected ? isDemoRun(selected.run.id) : false}
+      demo={selected ? builtInKind(selected.run.id) === "demo" : false}
+      example={selected ? builtInKind(selected.run.id) === "example" : false}
       armed={
         selected
           ? playsIn(selected.run, selected.counts.complete, { clean: params.clean === "1", played: playedFrom(jar.get(PLAYED_COOKIE)?.value) })

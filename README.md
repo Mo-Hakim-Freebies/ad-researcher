@@ -11,6 +11,12 @@ It opens on a **demo batch** for "Northwind Coaching (demo brand)": a fictional 
 pictures and made-up Jev-style labels, so you can look around with no keys at all. It's clearly marked as a demo,
 can't be changed, and steps aside once you collect or upload a batch of your own.
 
+It ships with **two built-in examples**, switchable in the row of creators: the Northwind Coaching demo brand
+(fictional, 36 made-up ads), which the app opens on, and **"Example: Alex Hormozi, public Meta ads"**: 250 real ads that were
+running on 8 Dec 2026, collected from his public Meta Ad Library page and labelled by Jev, with the frames Jev saw. It's
+shown as an example only, not an endorsement or affiliation. Both are read-only and step aside together once you have a
+batch of your own (`npm run demo` keeps them shown).
+
 ## Quick start
 
 You need [Node.js](https://nodejs.org) 20.9 or newer.
@@ -38,7 +44,7 @@ save, and restart (Ctrl+C, then `npm start`).
 | `npm run doctor` | Plain-English check of this computer; `--offline` skips the network check |
 | `npm start` | Builds once (again only when the code changes), serves on 127.0.0.1:3777; `PORT` in `.env` overrides |
 | `npm run dev` | The development server, on the same address |
-| `npm run demo` | Like `npm start`, with the demo batch always shown beside your own |
+| `npm run demo` | Like `npm start`, with the demo batch always shown beside your own (and the built-in example too) |
 | `npm run demo:generate` | Rebuilds the demo batch in `demo/` (it's committed: you don't need to) |
 | `npm run build` | Builds without serving |
 | `npm test` | The test suite (no network: every paid API is mocked) |
@@ -122,7 +128,7 @@ You pay the providers directly, with your own keys. The app shows what each batc
 ## Tests
 
 `npm test` runs the whole suite with no network: Apify, TypeSafe, Claude, Fireworks and Groq are all stood in for.
-It covers the analysis pipeline, the local store (tables, lease, files), the demo batch, the frame and upload routes,
+It covers the analysis pipeline, the local store (tables, lease, files), the demo batch and the built-in example, the frame and upload routes,
 and the pages.
 
 ## License

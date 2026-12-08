@@ -38,6 +38,7 @@ afterAll(() => {
 beforeEach(() => {
   process.env.AD_RESEARCHER_DATA_DIR = join(dir, `data-${Math.random().toString(36).slice(2)}`);
   process.env.AD_RESEARCHER_DEMO_DIR = join(REPO, "demo");
+  process.env.AD_RESEARCHER_EXAMPLES_DIR = join(REPO, "examples");
   delete process.env.AD_RESEARCHER_DEMO;
 });
 
@@ -74,9 +75,11 @@ describe("the demo batch", () => {
     const page = (await Page({ searchParams: Promise.resolve({ run: DEMO.id }) })) as { props: Record<string, unknown> };
     const props = page.props as { demo: boolean; selected: { ads: unknown[]; briefs: unknown[] }; creators: { name: string }[]; connections: { jev: boolean; apify: boolean } };
     expect(props.demo).toBe(true);
+    expect((page.props as { example: boolean }).example).toBe(false);
     expect(props.selected.ads).toHaveLength(36);
     expect(props.selected.briefs).toHaveLength(3);
-    expect(props.creators.map((c) => c.name)).toEqual(["Northwind Coaching (demo brand)"]);
+    // Both built-in batches are in the row of creators, the example a click away.
+    expect(props.creators.map((c) => c.name).sort()).toEqual(["Example: Alex Hormozi, public Meta ads", "Northwind Coaching (demo brand)"]);
     expect(props.connections).toMatchObject({ jev: false, apify: false });
   });
 
@@ -87,7 +90,7 @@ describe("the demo batch", () => {
     expect(analysed).toEqual({ ok: false, error: "Every ad is already analysed." });
     const deleted = await deleteRun(DEMO.id);
     expect(deleted.ok).toBe(false);
-    expect(!deleted.ok && deleted.error).toContain("This is the demo batch");
+    expect(!deleted.ok && deleted.error).toContain("This is a built-in example batch, so it can't be changed.");
     delete process.env.TYPESAFE_API_KEY;
   });
 });

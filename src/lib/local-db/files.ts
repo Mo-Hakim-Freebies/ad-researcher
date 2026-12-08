@@ -3,8 +3,10 @@
  *
  *   ./data            your batches: data/db/<table>.json and data/storage/<bucket>/<path>
  *   ./demo            the built-in demo batch, in the same shape (made by `npm run demo:generate`, read-only)
+ *   ./examples/<name> the other built-in examples, in the same shape (kept by hand, read-only; demo:generate never
+ *                     touches them): ./examples/hormozi is "Example: Alex Hormozi, public Meta ads"
  *
- * AD_RESEARCHER_DATA_DIR and AD_RESEARCHER_DEMO_DIR move them (the tests use this).
+ * AD_RESEARCHER_DATA_DIR, AD_RESEARCHER_DEMO_DIR and AD_RESEARCHER_EXAMPLES_DIR move them (the tests use this).
  */
 import { mkdirSync, renameSync, writeFileSync } from "node:fs";
 import { mkdir, rename, writeFile } from "node:fs/promises";
@@ -13,6 +15,14 @@ import { dirname, join, resolve, sep } from "node:path";
 
 export const dataDir = () => resolve(/*turbopackIgnore: true*/ process.env.AD_RESEARCHER_DATA_DIR || join(/*turbopackIgnore: true*/ process.cwd(), "data"));
 export const demoDir = () => resolve(/*turbopackIgnore: true*/ process.env.AD_RESEARCHER_DEMO_DIR || join(/*turbopackIgnore: true*/ process.cwd(), "demo"));
+export const examplesDir = () =>
+  resolve(/*turbopackIgnore: true*/ process.env.AD_RESEARCHER_EXAMPLES_DIR || join(/*turbopackIgnore: true*/ process.cwd(), "examples"));
+
+/** The built-in examples beside the demo, one folder each. A fixed list, so nothing else that lands in ./examples is read. */
+export const EXAMPLES = ["hormozi"] as const;
+
+/** Every built-in batch's folder: the demo first, then the examples. */
+export const builtInDirs = () => [demoDir(), ...EXAMPLES.map((name) => join(/*turbopackIgnore: true*/ examplesDir(), name))];
 
 /** The workspace every local row belongs to. Folders in the file store start with it, as they always did. */
 export const LOCAL_WORKSPACE = "local";

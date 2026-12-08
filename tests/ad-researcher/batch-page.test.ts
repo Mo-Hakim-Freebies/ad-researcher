@@ -26,7 +26,7 @@ vi.mock("next/navigation", () => ({
     throw new Error(`REDIRECT ${to}`);
   },
 }));
-vi.mock("@/lib/local-db", () => ({ createClient: async () => database.now, isDemoRun: () => false }));
+vi.mock("@/lib/local-db", () => ({ createClient: async () => database.now, builtInKind: () => null }));
 // The page hands everything to the view; what it hands over is what's looked at here.
 vi.mock("@/app/admin/ad-researcher/ad-researcher-view", () => ({ AdResearcherView: () => null }));
 

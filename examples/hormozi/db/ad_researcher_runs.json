@@ -1,0 +1,361 @@
+[
+ {
+  "id": "4c798557-87bf-4a23-8fe5-394f4075ce03",
+  "workspace_id": "local",
+  "name": "Example: Alex Hormozi, public Meta ads",
+  "source": "apify",
+  "status": "complete",
+  "job": null,
+  "apify_input": {
+   "urls": [
+    {
+     "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=ALL&search_type=page&view_all_page_id=116482854782233"
+    }
+   ],
+   "count": 250,
+   "limitPerSource": 250,
+   "scrapeAdDetails": false
+  },
+  "apify_budget_usd": 0.38,
+  "apify_run_id": null,
+  "apify_dataset_id": null,
+  "apify_status": "SUCCEEDED",
+  "apify_launch_pending": false,
+  "apify_waiting_since": "2026-12-08 00:12:49.509+00",
+  "apify_imported": 250,
+  "apify_cost_usd": 0.1681,
+  "brand": {},
+  "brief_cursor": 0,
+  "jev_cost_usd": 0.10602812,
+  "unknown_cost_requests": 0,
+  "error": null,
+  "log": [
+   {
+    "time": "2026-12-08T00:19:21.108Z",
+    "message": "Classified 2520133188474918"
+   },
+   {
+    "time": "2026-12-08T00:19:21.108Z",
+    "message": "Classified 1519108430061417"
+   },
+   {
+    "time": "2026-12-08T00:19:21.108Z",
+    "message": "Classified 1647865813553289"
+   },
+   {
+    "time": "2026-12-08T00:19:21.108Z",
+    "message": "Classified 1605176747989216"
+   },
+   {
+    "time": "2026-12-08T00:19:21.108Z",
+    "message": "Classified 2218697698710061"
+   },
+   {
+    "time": "2026-12-08T00:19:55.308Z",
+    "message": "Classified 1492556822728657"
+   },
+   {
+    "time": "2026-12-08T00:19:55.308Z",
+    "message": "Classified 2371724530283593"
+   },
+   {
+    "time": "2026-12-08T00:20:22.537Z",
+    "message": "Classified 3732615960235422"
+   },
+   {
+    "time": "2026-12-08T00:20:22.537Z",
+    "message": "Classified 1838425483828845"
+   },
+   {
+    "time": "2026-12-08T00:20:22.537Z",
+    "message": "Classified 2697020874026017"
+   },
+   {
+    "time": "2026-12-08T00:20:22.537Z",
+    "message": "Classified 1048416538295008"
+   },
+   {
+    "time": "2026-12-08T00:20:22.537Z",
+    "message": "Classified 1131930979734792"
+   },
+   {
+    "time": "2026-12-08T00:20:22.537Z",
+    "message": "Classified 1024329984027786"
+   },
+   {
+    "time": "2026-12-08T00:20:48.035Z",
+    "message": "Classified 1601999121698285"
+   },
+   {
+    "time": "2026-12-08T00:20:48.035Z",
+    "message": "Classified 1795145738383497"
+   },
+   {
+    "time": "2026-12-08T00:20:48.035Z",
+    "message": "Classified 1907797160640522"
+   },
+   {
+    "time": "2026-12-08T00:20:48.035Z",
+    "message": "Classified 29195631250029715"
+   },
+   {
+    "time": "2026-12-08T00:20:48.035Z",
+    "message": "Classified 1859782938549693"
+   },
+   {
+    "time": "2026-12-08T00:20:48.035Z",
+    "message": "Classified 1689253032820068"
+   },
+   {
+    "time": "2026-12-08T00:21:16.069Z",
+    "message": "Classified 1651967893092257"
+   },
+   {
+    "time": "2026-12-08T00:21:16.069Z",
+    "message": "Classified 1791721588610888"
+   },
+   {
+    "time": "2026-12-08T00:21:16.069Z",
+    "message": "Classified 1717844189760449"
+   },
+   {
+    "time": "2026-12-08T00:21:16.069Z",
+    "message": "Classified 1378312971103762"
+   },
+   {
+    "time": "2026-12-08T00:21:16.069Z",
+    "message": "Classified 1150225304202004"
+   },
+   {
+    "time": "2026-12-08T00:21:44.685Z",
+    "message": "Classified 2283715938868351"
+   },
+   {
+    "time": "2026-12-08T00:21:44.685Z",
+    "message": "Classified 3255924554617811"
+   },
+   {
+    "time": "2026-12-08T00:21:44.685Z",
+    "message": "Classified 1138937332081584"
+   },
+   {
+    "time": "2026-12-08T00:21:44.685Z",
+    "message": "Classified 1774490007101885"
+   },
+   {
+    "time": "2026-12-08T00:22:18.334Z",
+    "message": "Classified 1017570934734501"
+   },
+   {
+    "time": "2026-12-08T00:22:18.334Z",
+    "message": "Classified 2598849883929282"
+   },
+   {
+    "time": "2026-12-08T00:22:18.334Z",
+    "message": "Classified 1123864030493322"
+   },
+   {
+    "time": "2026-12-08T00:22:18.334Z",
+    "message": "Classified 1723545602781827"
+   },
+   {
+    "time": "2026-12-08T00:22:45.633Z",
+    "message": "Classified 1464484245050046"
+   },
+   {
+    "time": "2026-12-08T00:22:45.633Z",
+    "message": "Classified 1420761783460076"
+   },
+   {
+    "time": "2026-12-08T00:22:45.633Z",
+    "message": "Classified 954775487443593"
+   },
+   {
+    "time": "2026-12-08T00:22:45.633Z",
+    "message": "Classified 2660649074369699"
+   },
+   {
+    "time": "2026-12-08T00:22:45.633Z",
+    "message": "Classified 1631774974995946"
+   },
+   {
+    "time": "2026-12-08T00:22:45.633Z",
+    "message": "Classified 2892331967809787"
+   },
+   {
+    "time": "2026-12-08T00:22:45.633Z",
+    "message": "Classified 2630349267404027"
+   },
+   {
+    "time": "2026-12-08T00:22:45.633Z",
+    "message": "Classified 1874756693969297"
+   },
+   {
+    "time": "2026-12-08T00:23:21.647Z",
+    "message": "Classified 2214149562514590"
+   },
+   {
+    "time": "2026-12-08T00:23:21.647Z",
+    "message": "Classified 1086858964399221"
+   },
+   {
+    "time": "2026-12-08T00:23:21.647Z",
+    "message": "Classified 1395901452486798"
+   },
+   {
+    "time": "2026-12-08T00:23:21.647Z",
+    "message": "Classified 2360494301433125"
+   },
+   {
+    "time": "2026-12-08T00:23:21.647Z",
+    "message": "Classified 1009879074728425"
+   },
+   {
+    "time": "2026-12-08T00:23:21.647Z",
+    "message": "Classified 1868064350842332"
+   },
+   {
+    "time": "2026-12-08T00:23:21.647Z",
+    "message": "Classified 1356486623037187"
+   },
+   {
+    "time": "2026-12-08T00:23:21.647Z",
+    "message": "Classified 1444899103837276"
+   },
+   {
+    "time": "2026-12-08T00:23:21.647Z",
+    "message": "Classified 1627883652173408"
+   },
+   {
+    "time": "2026-12-08T00:23:21.647Z",
+    "message": "Classified 1510256361163310"
+   },
+   {
+    "time": "2026-12-08T00:23:44.908Z",
+    "message": "Classified 4224304061035298"
+   },
+   {
+    "time": "2026-12-08T00:23:44.908Z",
+    "message": "Classified 2160238841267386"
+   },
+   {
+    "time": "2026-12-08T00:23:44.908Z",
+    "message": "Classified 1146050987783907"
+   },
+   {
+    "time": "2026-12-08T00:23:44.908Z",
+    "message": "Classified 1025924757201500"
+   },
+   {
+    "time": "2026-12-08T00:23:44.908Z",
+    "message": "Classified 1850746059875119"
+   },
+   {
+    "time": "2026-12-08T00:23:44.908Z",
+    "message": "Classified 1637042784721328"
+   },
+   {
+    "time": "2026-12-08T00:23:44.908Z",
+    "message": "Classified 2354552725378781"
+   },
+   {
+    "time": "2026-12-08T00:23:44.908Z",
+    "message": "Classified 1465146945389058"
+   },
+   {
+    "time": "2026-12-08T00:23:44.908Z",
+    "message": "Classified 1619179833187694"
+   },
+   {
+    "time": "2026-12-08T00:24:14.468Z",
+    "message": "Classified 1132332755846503"
+   },
+   {
+    "time": "2026-12-08T00:24:42.287Z",
+    "message": "Classified 1960196394943253"
+   },
+   {
+    "time": "2026-12-08T00:24:42.287Z",
+    "message": "Classified 1483580803688886"
+   },
+   {
+    "time": "2026-12-08T00:24:42.287Z",
+    "message": "Classified 1683406196531331"
+   },
+   {
+    "time": "2026-12-08T00:24:42.287Z",
+    "message": "Classified 1628947718811022"
+   },
+   {
+    "time": "2026-12-08T00:25:13.124Z",
+    "message": "Classified 1902504551124837"
+   },
+   {
+    "time": "2026-12-08T00:25:13.124Z",
+    "message": "Classified 2091516688135282"
+   },
+   {
+    "time": "2026-12-08T00:25:13.124Z",
+    "message": "Classified 1093430999776024"
+   },
+   {
+    "time": "2026-12-08T00:25:13.124Z",
+    "message": "Classified 1836008417542558"
+   },
+   {
+    "time": "2026-12-08T00:25:13.124Z",
+    "message": "Classified 1620616342893399"
+   },
+   {
+    "time": "2026-12-08T00:25:13.124Z",
+    "message": "Classified 29137895479209874"
+   },
+   {
+    "time": "2026-12-08T00:25:13.124Z",
+    "message": "Classified 29583016297995326"
+   },
+   {
+    "time": "2026-12-08T00:25:13.124Z",
+    "message": "Classified 1816730869611854"
+   },
+   {
+    "time": "2026-12-08T00:25:19.999Z",
+    "message": "Classified 1843300660143928"
+   },
+   {
+    "time": "2026-12-08T00:25:19.999Z",
+    "message": "Classified 2491468264671582"
+   },
+   {
+    "time": "2026-12-08T00:25:19.999Z",
+    "message": "Classified 2588896664868430"
+   },
+   {
+    "time": "2026-12-08T00:25:19.999Z",
+    "message": "Classified 1981834269193948"
+   },
+   {
+    "time": "2026-12-08T00:25:19.999Z",
+    "message": "Classified 1148724924260768"
+   },
+   {
+    "time": "2026-12-08T00:25:19.999Z",
+    "message": "Classified 1790278885335895"
+   },
+   {
+    "time": "2026-12-08T00:25:19.999Z",
+    "message": "Classified 1749503816137228"
+   },
+   {
+    "time": "2026-12-08T00:25:20.516Z",
+    "message": "Analysis finished."
+   }
+  ],
+  "lease_owner": null,
+  "lease_until": null,
+  "steps": 29,
+  "created_by": null,
+  "created_at": "2026-12-08 00:12:47.626574+00",
+  "updated_at": "2026-12-08 00:25:20.662151+00"
+ }
+]

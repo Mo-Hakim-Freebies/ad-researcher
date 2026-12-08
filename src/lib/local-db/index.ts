@@ -21,16 +21,16 @@ import "server-only";
  * file, then renamed over the old one), so two things changing the same table can't lose each other's change and a
  * crash never leaves half a file.
  *
- * The demo batch (./demo, made by `npm run demo:generate`) is read alongside yours while you have no batch of your own,
- * and always under `npm run demo`. It can't be changed: anything that would change it is refused, with a sentence
- * that says so.
+ * The built-in batches (the demo in ./demo, made by `npm run demo:generate`, and the examples in ./examples) are read
+ * alongside yours while you have no batch of your own, and always under `npm run demo`. They can't be changed: anything
+ * that would change one is refused, with a sentence that says so.
  */
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { readFile, rm, stat } from "node:fs/promises";
 import { randomUUID } from "node:crypto";
 import { join } from "node:path";
 import type { Database } from "@/lib/database.types";
-import { LOCAL_WORKSPACE, dataDir, demoDir, inside, writeAtomic, writeAtomicSync } from "./files";
+import { LOCAL_WORKSPACE, builtInDirs, dataDir, demoDir, inside, writeAtomic, writeAtomicSync } from "./files";
 
 export { LOCAL_WORKSPACE } from "./files";
 
@@ -52,7 +52,7 @@ export type RowOf<T extends TableName> = Tables[T]["Row"] & (T extends keyof Emb
 export type Answer<D> = { data: D; error: null; count: number | null } | { data: null; error: DbError; count: number | null };
 
 export const DEMO_REFUSED =
-  "This is the demo batch: its ads are fictional, so it can't be changed. It steps aside by itself once you collect or upload a batch of your own.";
+  "This is a built-in example batch, so it can't be changed. It steps aside by itself once you collect or upload a batch of your own.";
 
 /* ————————————————————————————— the tables' shape */
 
@@ -157,18 +157,29 @@ function writeTable(table: TableName, rows: Row[]) {
 }
 
 const own = (table: TableName) => readTable(tableFile(dataDir(), table));
-const demoRows = (table: TableName) => readTable(tableFile(demoDir(), table));
+/** The built-in batches' rows of a table: the demo's, then each example's. */
+const demoRows = (table: TableName) => builtInDirs().flatMap((dir) => readTable(tableFile(dir, table)));
 
-/** Whether the demo batch is shown: always under `npm run demo`, otherwise only until there's a batch of your own. */
+/** Whether the built-in batches are shown: always under `npm run demo`, otherwise only until there's a batch of your own. */
 export function demoShown(): boolean {
   if (process.env.AD_RESEARCHER_DEMO === "1") return true;
   if (process.env.AD_RESEARCHER_DEMO === "0") return false;
   return own("ad_researcher_runs").length === 0;
 }
 
-/** Whether a batch is the built-in demo's (and the demo is being shown). */
+/** Whether a batch is a built-in one, the demo or an example (and they're being shown). */
 export function isDemoRun(id: string): boolean {
   return demoShown() && demoRows("ad_researcher_runs").some((run) => run.id === id);
+}
+
+/**
+ * Which built-in batch this is: "demo" for the fictional demo brand, "example" for one of the examples of real
+ * public ads, null for one of yours (or while the built-in batches aren't shown).
+ */
+export function builtInKind(id: string): "demo" | "example" | null {
+  if (!demoShown()) return null;
+  if (readTable(tableFile(demoDir(), "ad_researcher_runs")).some((run) => run.id === id)) return "demo";
+  return isDemoRun(id) ? "example" : null;
 }
 
 /** What a request sees of a table: your rows, with the demo's before them while it's shown. */
@@ -662,13 +673,15 @@ const bytesOf = async (body: Body) =>
 
 const storageRoot = (root: string, bucket: string) => join(/*turbopackIgnore: true*/ root, "storage", bucket);
 
-/** A file in your store, or the demo's while the demo is shown. */
+/** A file in your store, or a built-in batch's while they're shown. */
 function located(bucket: string, path: string): string | null {
   const mine = inside(storageRoot(dataDir(), bucket), path);
   if (mine && existsSync(/*turbopackIgnore: true*/ mine)) return mine;
   if (demoShown()) {
-    const demo = inside(storageRoot(demoDir(), bucket), path);
-    if (demo && existsSync(/*turbopackIgnore: true*/ demo)) return demo;
+    for (const dir of builtInDirs()) {
+      const builtIn = inside(storageRoot(dir, bucket), path);
+      if (builtIn && existsSync(/*turbopackIgnore: true*/ builtIn)) return builtIn;
+    }
   }
   return null;
 }

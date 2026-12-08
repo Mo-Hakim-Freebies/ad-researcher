@@ -80,6 +80,8 @@ if (provider && provider !== "jev") warn("ANALYSIS_PROVIDER is set to something 
 // The demo batch
 if (existsSync(join(root, "demo", "db", "ad_researcher_runs.json"))) ok("The demo batch is there (Northwind Coaching, a fictional brand)");
 else warn("The demo batch is missing. Run: npm run demo:generate");
+if (existsSync(join(root, "examples", "hormozi", "db", "ad_researcher_runs.json"))) ok("The built-in example is there (Alex Hormozi's public Meta ads, labelled by Jev)");
+else warn("The built-in example (examples/hormozi) is missing. Get it back from the download or the repository.");
 
 // The port
 const port = portOf({ PORT: process.env.PORT ?? env?.PORT });

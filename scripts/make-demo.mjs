@@ -439,6 +439,6 @@ await write("ad_researcher_briefs", briefs);
 await write("ad_researcher_cache", []);
 await writeFile(
   join(OUT, "README.md"),
-  "# The demo batch\n\nNorthwind Coaching (demo brand) is fictional: its 36 ads, pictures, dates and Jev-style labels are made up.\nNothing here was collected from Meta or analysed by a model. Rebuild it with `npm run demo:generate`.\n",
+  "# The demo batch\n\nNorthwind Coaching (demo brand) is fictional: its 36 ads, pictures, dates and Jev-style labels are made up.\nNothing here was collected from Meta or analysed by a model. Rebuild it with `npm run demo:generate`.\n\nThe app ships with two built-in examples: this one, and \"Example: Alex Hormozi, public Meta ads\" (250 real public ads,\nlabelled by Jev), kept apart in `examples/hormozi/`, which `npm run demo:generate` never touches. Switch between them in the\nrow of creators.\n",
 );
 console.log(`Demo built: ${ads.length} ads, ${labels.length} labels, ${briefs.length} briefs, ${(bytes / 1024).toFixed(0)} KB of creatives in demo/.`);

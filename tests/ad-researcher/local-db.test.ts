@@ -14,6 +14,7 @@ beforeEach(() => {
   dir = mkdtempSync(join(tmpdir(), "ad-researcher-db-"));
   process.env.AD_RESEARCHER_DATA_DIR = join(dir, "data");
   process.env.AD_RESEARCHER_DEMO_DIR = join(dir, "no-demo");
+  process.env.AD_RESEARCHER_EXAMPLES_DIR = join(dir, "no-examples");
   delete process.env.AD_RESEARCHER_DEMO;
 });
 afterEach(() => {

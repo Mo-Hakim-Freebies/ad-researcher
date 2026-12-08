@@ -65,6 +65,7 @@ export function AdResearcherView({
   armed = false,
   now,
   demo = false,
+  example = false,
 }: {
   /** Every batch, newest first, as the creator it belongs to. */
   creators: LabCreator[];
@@ -85,6 +86,8 @@ export function AdResearcherView({
   now: number;
   /** The batch on the page is the built-in demo: a fictional brand, its ads and labels made up. */
   demo?: boolean;
+  /** The batch on the page is a built-in example of real public ads (Alex Hormozi's), shown as an example only. */
+  example?: boolean;
 }) {
   const router = useRouter();
   const look = useLook(renderedLook);
@@ -456,6 +459,12 @@ export function AdResearcherView({
           <strong className="font-semibold">Demo batch.</strong> Northwind Coaching is a fictional brand: these ads, their pictures, dates
           and Jev labels are made up so you can try Ad Researcher without any keys. Nothing here was collected or analysed. It steps
           aside once you collect or upload a batch of your own.
+        </p>
+      ) : example ? (
+        <p className="rounded-field bg-ochre-tint px-3 py-2 text-[13px] text-ochre" data-demo-notice="" data-example-notice="">
+          <strong className="font-semibold">Example.</strong> Alex Hormozi&apos;s public Meta ads: 250 ads that were running on 8 Dec
+          2026, collected from the public Meta Ad Library and labelled by Jev. Shown as an example only; not an endorsement or
+          affiliation.
         </p>
       ) : null}
 

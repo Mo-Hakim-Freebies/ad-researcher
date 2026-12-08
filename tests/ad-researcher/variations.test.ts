@@ -294,6 +294,6 @@ describe("the page", () => {
       expect(text, file).toMatch(/key === "c"/);
     }
     // It reads the local store, and nothing else: no sign-in, no hosted database.
-    expect(source(`${PAGE}/page.tsx`)).toContain('import { createClient } from "@/lib/local-db";');
+    expect(source(`${PAGE}/page.tsx`)).toContain('import { builtInKind, createClient } from "@/lib/local-db";');
   });
 });
